@@ -32,7 +32,13 @@ export const FarmingAssistantQuerySchema = z.object({
     irrigation_method: z.string().optional(),
     soil_type: z.string().optional(),
   }).optional(),
-  image_url: z.string().url().optional(),
+  image_url: z.string().optional(),
+  history: z.array(z.object({
+    role: z.enum(['user', 'model', 'assistant']),
+    text: z.string().optional(),
+    content: z.string().optional(),
+  })).optional(),
+  weather_summary: z.string().max(500).optional(),
 });
 
 export const CropScanRequestSchema = z.object({

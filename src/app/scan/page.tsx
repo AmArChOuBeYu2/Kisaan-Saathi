@@ -14,6 +14,7 @@ import { useAuth } from '@/context/AuthContext';
 import { CropImageUploader } from '@/components/CropImageUploader';
 import { CROPS_CATALOG } from '@/lib/constants/crops';
 import { CropScanResult } from '@/types';
+import { saveUserHistoryItem } from '@/lib/history';
 
 export default function CropScanPage() {
   const { t, language } = useLanguage();
@@ -64,18 +65,17 @@ export default function CropScanPage() {
       const result: CropScanResult = await response.json();
       setScanResult(result);
 
-      // Save to user history in localStorage
+      // Save to user history
       try {
         const historyItem = {
           id: `scan-${Date.now()}`,
-          type: 'crop_scan',
+          type: 'crop_scan' as const,
           title: `${result.crop_name} - ${result.suspected_issue}`,
           summary: result.preliminary_assessment,
           data: result,
           created_at: new Date().toISOString()
         };
-        const currentHist = JSON.parse(localStorage.getItem('kisan_user_history') || '[]');
-        localStorage.setItem('kisan_user_history', JSON.stringify([historyItem, ...currentHist]));
+        await saveUserHistoryItem(historyItem);
       } catch {}
     } catch (err: any) {
       console.error("Scan error:", err);

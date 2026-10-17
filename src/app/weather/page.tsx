@@ -12,11 +12,13 @@ import {
   RefreshCw, 
   AlertCircle, 
   Clock, 
-  Sparkles
+  Sparkles,
+  Thermometer
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useAuth } from '@/context/AuthContext';
 import { WeatherData } from '@/types';
+import { saveUserHistoryItem } from '@/lib/history';
 
 export default function WeatherPage() {
   const { t, language } = useLanguage();
@@ -59,14 +61,13 @@ export default function WeatherPage() {
       try {
         const historyItem = {
           id: `weather-${Date.now()}`,
-          type: 'weather_advisory',
+          type: 'weather_advisory' as const,
           title: `Weather Advisory - ${data.location.name}`,
           summary: data.advisories[0]?.title || 'Weather snapshot',
           data: data,
           created_at: new Date().toISOString()
         };
-        const cur = JSON.parse(localStorage.getItem('kisan_user_history') || '[]');
-        localStorage.setItem('kisan_user_history', JSON.stringify([historyItem, ...cur]));
+        await saveUserHistoryItem(historyItem);
       } catch {}
     } catch (err: any) {
       console.error("Failed to load weather:", err);
@@ -218,25 +219,37 @@ export default function WeatherPage() {
                 <span className="text-3xl font-black text-white mt-1 block">
                   {weatherData.current.temp_c}°C
                 </span>
+                {weatherData.current.apparent_temp_c !== undefined && (
+                  <span className="text-[11px] text-emerald-300 block mt-0.5">
+                    {language === 'hi' ? 'महसूस:' : 'Feels like:'} {weatherData.current.apparent_temp_c}°C
+                  </span>
+                )}
+              </div>
+
+              <div className="bg-emerald-800/40 border border-emerald-700/60 rounded-2xl p-4">
+                <span className="text-xs text-emerald-200 block flex items-center gap-1">
+                  <Thermometer className="w-3.5 h-3.5" />
+                  <span>{language === 'hi' ? 'आज का न्यूनतम / अधिकतम' : 'Today Min / Max'}</span>
+                </span>
+                <span className="text-2xl sm:text-3xl font-black text-white mt-1 block">
+                  {weatherData.current.temp_min_today}° - {weatherData.current.temp_max_today}°C
+                </span>
+                <span className="text-[11px] text-emerald-300 block mt-0.5">
+                  {language === 'hi' ? 'तापमान विस्तार' : 'Daily Range'}
+                </span>
               </div>
 
               <div className="bg-emerald-800/40 border border-emerald-700/60 rounded-2xl p-4">
                 <span className="text-xs text-emerald-200 block flex items-center gap-1">
                   <Droplets className="w-3.5 h-3.5" />
-                  <span>{t.weather.humidity}</span>
+                  <span>{t.weather.humidity} & {t.weather.wind}</span>
                 </span>
-                <span className="text-3xl font-black text-white mt-1 block">
+                <span className="text-2xl sm:text-3xl font-black text-white mt-1 block">
                   {weatherData.current.humidity}%
                 </span>
-              </div>
-
-              <div className="bg-emerald-800/40 border border-emerald-700/60 rounded-2xl p-4">
-                <span className="text-xs text-emerald-200 block flex items-center gap-1">
-                  <Wind className="w-3.5 h-3.5" />
-                  <span>{t.weather.wind}</span>
-                </span>
-                <span className="text-3xl font-black text-white mt-1 block">
-                  {weatherData.current.wind_kph} <span className="text-sm font-normal">km/h</span>
+                <span className="text-[11px] text-emerald-300 flex items-center gap-1 mt-0.5">
+                  <Wind className="w-3 h-3" />
+                  <span>{weatherData.current.wind_kph} km/h wind</span>
                 </span>
               </div>
 
@@ -244,6 +257,9 @@ export default function WeatherPage() {
                 <span className="text-xs text-emerald-200 block">{t.weather.rain_chance}</span>
                 <span className="text-3xl font-black text-white mt-1 block">
                   {weatherData.daily_forecast[0]?.rain_probability ?? 0}%
+                </span>
+                <span className="text-[11px] text-emerald-300 block mt-0.5">
+                  {weatherData.current.rain_mm > 0 ? `${weatherData.current.rain_mm} mm expected` : (language === 'hi' ? 'कोई वर्षा नहीं' : 'No rain recorded')}
                 </span>
               </div>
             </div>

@@ -10,8 +10,11 @@ export async function GET(req: NextRequest) {
     const category = searchParams.get('category') as TechCategory | 'all' | null;
     const maxBudgetStr = searchParams.get('maxBudget');
     const crop = searchParams.get('crop') || undefined;
+    const location = searchParams.get('location') || undefined;
+    const farmSize = searchParams.get('farmSize') || undefined;
     const ownership = searchParams.get('ownership') as any;
     const searchQuery = searchParams.get('q') || undefined;
+    const enableLiveSearch = searchParams.get('live') !== 'false';
 
     const maxBudget = maxBudgetStr ? parseInt(maxBudgetStr, 10) : undefined;
 
@@ -19,8 +22,11 @@ export async function GET(req: NextRequest) {
       category: category || 'all',
       maxBudget,
       crop,
+      location,
+      farmSize,
       ownership,
       searchQuery,
+      enableLiveSearch,
     });
 
     return NextResponse.json(items);

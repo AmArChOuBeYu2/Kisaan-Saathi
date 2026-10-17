@@ -12,6 +12,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useAuth } from '@/context/AuthContext';
 import { calculateFarmEconomics } from '@/services/economics';
 import { EconomicsInput, EconomicsResult } from '@/types';
+import { saveUserHistoryItem } from '@/lib/history';
 
 function EconomicsContent() {
   const { t } = useLanguage();
@@ -64,14 +65,13 @@ function EconomicsContent() {
     try {
       const historyItem = {
         id: `econ-${Date.now()}`,
-        type: 'economics_calculation',
+        type: 'economics_calculation' as const,
         title: `ROI Analysis: ${input.equipment_name}`,
         summary: `Payback time: ${res.payback_period_years} years (${res.payback_period_seasons} seasons)`,
         data: res,
         created_at: new Date().toISOString()
       };
-      const cur = JSON.parse(localStorage.getItem('kisan_user_history') || '[]');
-      localStorage.setItem('kisan_user_history', JSON.stringify([historyItem, ...cur]));
+      saveUserHistoryItem(historyItem);
     } catch {}
   };
 

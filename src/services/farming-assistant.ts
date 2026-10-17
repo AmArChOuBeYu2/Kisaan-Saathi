@@ -9,85 +9,194 @@ export class FarmingAssistantService implements IFarmingAssistantService {
     const { query, language = 'en', profile } = request;
     const isHindi = language === 'hi';
 
-    const apiKey = process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY;
+    const apiKey = process.env.GEMINI_API_KEY;
     const hasLiveAiKey = Boolean(apiKey && apiKey.trim() !== '' && !apiKey.includes('placeholder'));
 
-    // Check if live AI model is configured
     if (hasLiveAiKey) {
       try {
-        // Live AI processing logic if key is present
-        return await this.callLiveAiModel(request, apiKey!);
+        return await this.callLiveGeminiModel(request, apiKey!);
       } catch (err: any) {
-        console.error("AI provider error, falling back to verified agricultural knowledge engine:", err);
+        console.warn("Live Gemini API call failed or timed out:", err.message);
+        // Fall back to grounded agronomic knowledge engine with honest offline labeling
+        return this.generateAgronomicStructuredResponse(
+          query,
+          isHindi,
+          profile,
+          false,
+          `Live Gemini AI was unavailable (${err.message || 'connection error'}). Displaying offline agronomic guidance from ICAR rules.`
+        );
       }
     }
 
-    // Grounded agronomy response generator when live AI key is not yet configured
-    return this.generateAgronomicStructuredResponse(query, isHindi, profile, !hasLiveAiKey);
+    // Explicitly labeled offline engine when API key is missing
+    return this.generateAgronomicStructuredResponse(
+      query,
+      isHindi,
+      profile,
+      false,
+      isHindi
+        ? "सूचना: सर्वर पर लाइव AI क्रेडेंशियल कॉन्फ़िगर नहीं हैं। किसान साथी इनबिल्ट ICAR कृषि नियमों द्वारा सुरक्षित मार्गदर्शन दे रहा है।"
+        : "Notice: Live AI API credentials are not configured on the server. Displaying verified offline agronomic guidance from ICAR protocols."
+    );
   }
 
-  private async callLiveAiModel(request: FarmingAssistantRequest, apiKey: string): Promise<FarmingAssistantResponse> {
-    // If Gemini API is configured
-    if (process.env.GEMINI_API_KEY) {
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{
-            parts: [{
-              text: `You are Kisan Saathi, an expert agricultural companion for Indian farmers.
-Farmer profile: ${JSON.stringify(request.profile || {})}
-Language: ${request.language === 'hi' ? 'Hindi (Devanagari)' : 'English'}
-Farmer Question: "${request.query}"
+  private async callLiveGeminiModel(
+    request: FarmingAssistantRequest,
+    apiKey: string
+  ): Promise<FarmingAssistantResponse> {
+    const isHindi = request.language === 'hi';
 
-Respond in valid JSON only with this exact structure:
+    // 1. Build agronomic system context
+    const profileSummary = request.profile
+      ? `State: ${request.profile.state || 'India'}, District: ${request.profile.district || 'Not specified'}, Farm size: ${request.profile.farm_size || 'N/A'} ${request.profile.farm_size_unit || 'acres'}, Primary crops: ${JSON.stringify(request.profile.crops || [])}, Soil type: ${request.profile.soil_type || 'unspecified'}, Irrigation method: ${request.profile.irrigation_method || 'unspecified'}`
+      : 'General Indian Farmer';
+
+    const weatherContext = request.weather_summary
+      ? `Recent/Forecasted Weather for Farmer's Location: ${request.weather_summary}`
+      : 'Local weather data not directly supplied with query.';
+
+    const systemPrompt = `You are Kisan Saathi (किसान साथी), an expert agricultural companion for Indian farmers.
+Farmer Background: ${profileSummary}
+Weather Context: ${weatherContext}
+Language Preference: ${isHindi ? 'Hindi (Devanagari script only)' : 'English'}
+
+Instructions:
+1. Provide practical, accurate, non-hazardous agronomic guidance grounded in ICAR (Indian Council of Agricultural Research) and State Agricultural University recommendations.
+2. If essential details are missing (e.g. crop growth stage, watering schedule, leaf position of spots), include 1-2 focused follow-up questions in "follow_up_questions".
+3. Never prescribe hazardous chemical pesticides without warning, and never guarantee crop yield or financial profits.
+4. Output valid JSON ONLY matching this schema:
 {
-  "interpreted_problem": "...",
-  "possible_causes": ["...", "..."],
-  "recommended_checks": ["...", "..."],
-  "practical_next_steps": ["...", "..."],
-  "preventive_measures": ["...", "..."],
+  "interpreted_problem": "Summary of problem in ${isHindi ? 'Hindi' : 'English'}",
+  "possible_causes": ["Cause 1", "Cause 2"],
+  "recommended_checks": ["Field check 1", "Field check 2"],
+  "practical_next_steps": ["Step 1", "Step 2"],
+  "preventive_measures": ["Measure 1", "Measure 2"],
   "uncertainty": "low" | "medium" | "high",
-  "sources": ["...", "..."],
-  "disclaimer": "Agricultural safety notice"
-}`
-            }]
-          }],
-          generationConfig: {
-            responseMimeType: "application/json"
-          }
-        })
-      });
+  "sources": ["ICAR - Institution Name", "KVK Handbook"],
+  "disclaimer": "Agricultural safety advisory disclaimer",
+  "follow_up_questions": ["Follow-up question 1?"]
+}`;
 
-      if (response.ok) {
-        const json = await response.json();
-        const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (rawText) {
-          const parsed = JSON.parse(rawText);
-          return {
-            ...parsed,
-            provider_note: "Response generated via live Gemini AI model with agricultural guardrails."
-          };
+    // 2. Build multi-turn conversation contents
+    const contents: Array<{ role: string; parts: Array<{ text?: string; inlineData?: { mimeType: string; data: string } }> }> = [];
+
+    // System instruction as first user message or system instruction
+    contents.push({
+      role: 'user',
+      parts: [{ text: systemPrompt }]
+    });
+    contents.push({
+      role: 'model',
+      parts: [{ text: isHindi ? '{"status": "ready", "message": "मैं किसान साथी हूं, भारतीय किसानों के लिए तैयार।"}' : '{"status": "ready", "message": "I am Kisan Saathi, ready to assist Indian farmers."}' }]
+    });
+
+    // Append conversation history if available
+    if (request.history && request.history.length > 0) {
+      for (const h of request.history.slice(-6)) { // keep last 6 turns
+        const role = (h.role === 'model' || (h.role as string) === 'assistant') ? 'model' : 'user';
+        const textContent = h.text || (h as any).content || '';
+        if (textContent.trim()) {
+          contents.push({
+            role,
+            parts: [{ text: textContent }]
+          });
         }
       }
     }
 
-    // Default fallback
-    return this.generateAgronomicStructuredResponse(request.query, request.language === 'hi', request.profile, false);
+    // Build current user message parts
+    const currentParts: Array<{ text?: string; inlineData?: { mimeType: string; data: string } }> = [];
+
+    // If image attached (data URL)
+    if (request.image_url && request.image_url.startsWith('data:')) {
+      const match = request.image_url.match(/^data:(image\/[a-zA-Z+]+);base64,(.+)$/);
+      if (match) {
+        currentParts.push({
+          inlineData: {
+            mimeType: match[1],
+            data: match[2],
+          }
+        });
+      }
+    }
+
+    currentParts.push({
+      text: `Farmer Question: "${request.query}"\nPlease respond in ${isHindi ? 'Hindi' : 'English'} in the requested JSON format.`
+    });
+
+    contents.push({
+      role: 'user',
+      parts: currentParts,
+    });
+
+    // 3. Call Gemini 2.5 Flash API with 15s timeout
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+    const modelName = 'gemini-2.5-flash';
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+
+    try {
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents,
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.2,
+          }
+        }),
+        signal: controller.signal,
+      });
+
+      clearTimeout(timeoutId);
+
+      if (!res.ok) {
+        const errBody = await res.text();
+        throw new Error(`Gemini API HTTP ${res.status}: ${errBody.slice(0, 200)}`);
+      }
+
+      const json = await res.json();
+      const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text;
+
+      if (!rawText) {
+        throw new Error("Empty response returned from Gemini API");
+      }
+
+      const parsed = JSON.parse(rawText);
+
+      return {
+        interpreted_problem: parsed.interpreted_problem || request.query,
+        possible_causes: Array.isArray(parsed.possible_causes) ? parsed.possible_causes : [],
+        recommended_checks: Array.isArray(parsed.recommended_checks) ? parsed.recommended_checks : [],
+        practical_next_steps: Array.isArray(parsed.practical_next_steps) ? parsed.practical_next_steps : [],
+        preventive_measures: Array.isArray(parsed.preventive_measures) ? parsed.preventive_measures : [],
+        uncertainty: ['low', 'medium', 'high'].includes(parsed.uncertainty) ? parsed.uncertainty : 'medium',
+        sources: Array.isArray(parsed.sources) ? parsed.sources : ['ICAR Agronomy Extension Guidance'],
+        disclaimer: parsed.disclaimer || (isHindi 
+          ? "कृषि सुरक्षा: किसी भी रासायनिक छिड़काव से पहले नजदीकी कृषि विज्ञान केंद्र (KVK) के वैज्ञानिक से पुष्टि अवश्य करें।" 
+          : "Agricultural Safety Notice: Always verify chemical dosages with local Krishi Vigyan Kendra (KVK) experts before purchase."),
+        follow_up_questions: Array.isArray(parsed.follow_up_questions) ? parsed.follow_up_questions : [],
+        is_live_ai: true,
+        provider_note: isHindi 
+          ? "यह विश्लेषण Google Gemini 2.5 Flash एआई मॉडल द्वारा भारतीय कृषि संदर्भ में तैयार किया गया है।"
+          : "Response generated live via Google Gemini 2.5 Flash with Indian agricultural guardrails."
+      };
+    } catch (err: any) {
+      clearTimeout(timeoutId);
+      throw err;
+    }
   }
 
-  private generateAgronomicStructuredResponse(
+  public generateAgronomicStructuredResponse(
     query: string,
     isHindi: boolean,
-    profile?: any,
-    isUnconfigured: boolean = true
+    _profile?: any,
+    isLive: boolean = false,
+    providerNote?: string
   ): FarmingAssistantResponse {
     const q = query.toLowerCase();
-    const providerNote = isUnconfigured 
-      ? (isHindi 
-          ? "सूचना: सर्वर पर GEMINI_API_KEY / OPENAI_API_KEY सेट नहीं है। किसान साथी सुरक्षित इनबिल्ट कृषि नियमों द्वारा उत्तर दे रहा है।"
-          : "Notice: AI Provider API key is not configured in environment variables. Response generated via Kisan Saathi's verified agronomic knowledge engine.")
-      : undefined;
 
     // 1. Irrigation & Rain timing
     if (q.includes('rain') || q.includes('बारिश') || q.includes('irrigate') || q.includes('सिंचाई') || q.includes('water')) {
@@ -100,7 +209,7 @@ Respond in valid JSON only with this exact structure:
             "खेत में उचित जलनिकासी व्यवस्था का अभाव"
           ],
           recommended_checks: [
-            "खेत के 2-3 स्थानों पर 6 इंच गहराई की मिट्टी हाथ में लेकर लड्डू बनाकर देखें (यदि लड्डू बंधता है और नमी लगती है, तो सिंचाई टालें)।",
+            "खेत के 2-3 स्थानों पर 6 इंच गहराई की मिट्टी हाथ में लेकर लड्डू बनाकर देखें।",
             "मौसम पूर्वानुमान में अगले 48 से 72 घंटों की वर्षा संभावना और अनुमानित मात्रा देखें।",
             "फसल की मुख्य अवस्था जांचें (जैसे गेहूं में सीआरआई अवस्था या धान में बालियां निकलते समय)।"
           ],
@@ -119,6 +228,11 @@ Respond in valid JSON only with this exact structure:
             "राष्ट्रीय जल प्रौद्योगिकी केंद्र दिशानिर्देश"
           ],
           disclaimer: "कृषि सुरक्षा: सिंचाई का अंतिम निर्णय खेत की मिट्टी के प्रकार और स्थानीय वर्षा पर निर्भर करता है।",
+          follow_up_questions: [
+            "आपकी फसल कितने दिन की है और अंतिम सिंचाई कब की गई थी?",
+            "क्या खेत की मिट्टी भारी चिकनी है या बलुई दोमट?"
+          ],
+          is_live_ai: isLive,
           provider_note: providerNote
         };
       } else {
@@ -130,7 +244,7 @@ Respond in valid JSON only with this exact structure:
             "Inefficient field drainage causing standing water"
           ],
           recommended_checks: [
-            "Check soil moisture at 15cm depth using the hand-feel ball method.",
+            "Check soil moisture at 15cm depth using the hand-feel ball test.",
             "Verify the 48-hour local precipitation probability in your weather dashboard.",
             "Identify the current growth stage (e.g., Crown Root Initiation in wheat, Panicle emergence in rice)."
           ],
@@ -149,6 +263,11 @@ Respond in valid JSON only with this exact structure:
             "Central Research Institute for Dryland Agriculture (CRIDA)"
           ],
           disclaimer: "Agricultural Safety Notice: Always evaluate actual soil texture and drainage capacity before initiating irrigation.",
+          follow_up_questions: [
+            "How many days old is the crop, and when was the last irrigation applied?",
+            "Is the soil predominantly clayey or sandy loam?"
+          ],
+          is_live_ai: isLive,
           provider_note: providerNote
         };
       }
@@ -184,6 +303,11 @@ Respond in valid JSON only with this exact structure:
             "कृषि विज्ञान केंद्र (KVK) फसल पोषण नियमावली"
           ],
           disclaimer: "कृषि सुरक्षा: कोई भी रासायनिक दवा खरीदने से पहले स्थानीय कृषि अधिकारी या केवीके विशेषज्ञ को पत्ती का नमूना दिखाएं।",
+          follow_up_questions: [
+            "क्या पीलापन केवल निचली पत्तियों पर है या नए निकलने वाले पत्तों पर भी है?",
+            "क्या हाल ही में खेत में भारी पानी लगा था?"
+          ],
+          is_live_ai: isLive,
           provider_note: providerNote
         };
       } else {
@@ -214,6 +338,11 @@ Respond in valid JSON only with this exact structure:
             "ICAR Integrated Nutrient Management Manual"
           ],
           disclaimer: "Agricultural Safety Notice: Confirm suspected deficiencies with your local KVK or Block Agriculture Office.",
+          follow_up_questions: [
+            "Is the chlorosis primarily on older bottom foliage or newly emerging shoots?",
+            "Did recent heavy irrigation or water stagnation occur in that plot?"
+          ],
+          is_live_ai: isLive,
           provider_note: providerNote
         };
       }
@@ -248,6 +377,11 @@ Respond in valid JSON only with this exact structure:
           "राज्य कृषि विश्वविद्यालय प्रसार बुलेटिन"
         ],
         disclaimer: "अस्वीकरण: यह सलाह सामान्य कृषि सिद्धांतों पर आधारित है। रासायनिक उपचार से पहले नजदीकी कृषि विज्ञान केंद्र (केवीके) से संपर्क करें।",
+        follow_up_questions: [
+          "आपकी फसल कौन सी है और वर्तमान में किस अवस्था में है?",
+          "लक्षण पहली बार कब दिखाई दिए?"
+        ],
+        is_live_ai: isLive,
         provider_note: providerNote
       };
     } else {
@@ -278,6 +412,11 @@ Respond in valid JSON only with this exact structure:
           "Krishi Vigyan Kendra Agronomy Protocols"
         ],
         disclaimer: "Agricultural Notice: General guidance provided for educational purposes. Verify chemical dosages with local university extension personnel.",
+        follow_up_questions: [
+          "Which crop is affected, and what is its current growth stage?",
+          "How long ago were these symptoms first noticed?"
+        ],
+        is_live_ai: isLive,
         provider_note: providerNote
       };
     }

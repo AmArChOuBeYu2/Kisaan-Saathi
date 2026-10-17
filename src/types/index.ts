@@ -21,12 +21,20 @@ export interface FarmerProfile {
   updated_at?: string;
 }
 
+export interface ConversationHistoryMessage {
+  role: 'user' | 'model' | 'assistant';
+  text?: string;
+  content?: string;
+}
+
 export interface FarmingAssistantRequest {
   query: string;
   language?: SupportedLanguage;
   conversation_id?: string;
   profile?: any;
   image_url?: string;
+  history?: ConversationHistoryMessage[];
+  weather_summary?: string;
 }
 
 export interface FarmingAssistantResponse {
@@ -38,6 +46,8 @@ export interface FarmingAssistantResponse {
   uncertainty: 'low' | 'medium' | 'high';
   sources: string[];
   disclaimer: string;
+  follow_up_questions?: string[];
+  is_live_ai: boolean;
   provider_note?: string;
 }
 
@@ -60,6 +70,8 @@ export interface CropScanResult {
   safe_immediate_actions: string[];
   preventive_measures: string[];
   expert_advisory: string;
+  is_live_ai: boolean;
+  analysis_method: 'gemini_vision' | 'offline_agronomic_rule';
   created_at: string;
 }
 
@@ -72,6 +84,9 @@ export interface WeatherLocation {
 
 export interface CurrentWeather {
   temp_c: number;
+  apparent_temp_c?: number;
+  temp_min_today: number;
+  temp_max_today: number;
   humidity: number;
   wind_kph: number;
   weather_code: number;
@@ -131,6 +146,7 @@ export interface FarmingTechnology {
   };
   benefits: string[];
   limitations: string[];
+  maintenance_needs?: string;
   suitable_farm_size: string;
   suitable_crops: string[];
   connectivity_and_power: string;
@@ -138,6 +154,8 @@ export interface FarmingTechnology {
   ownership_options: Array<'purchase' | 'rental_chc' | 'shared_subsidy'>;
   subsidy_schemes?: string[];
   source_url?: string;
+  is_live_search?: boolean;
+  source_snippet?: string;
 }
 
 export interface EconomicsInput {

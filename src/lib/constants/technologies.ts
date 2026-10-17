@@ -25,6 +25,7 @@ export const VERIFIED_TECHNOLOGY_CATALOG: FarmingTechnology[] = [
       "Must be removed before deep ploughing or rotavator use",
       "Saline soils require recalibration for accurate dielectric readings"
     ],
+    maintenance_needs: "Clean probe prongs annually with mild vinegar to remove mineral scale; inspect cable conduit for rodent damage before sowing season.",
     suitable_farm_size: "1 to 10 Acres (1 node per 2-3 uniform soil acres)",
     suitable_crops: ["Cotton", "Sugarcane", "Wheat", "Tomato", "Paddy (AWD method)", "Chili"],
     connectivity_and_power: "Operates on 2x AA Lithium batteries (18-month life) or mini solar cell. 2G/4G GSM or Bluetooth BLE.",
@@ -59,6 +60,7 @@ export const VERIFIED_TECHNOLOGY_CATALOG: FarmingTechnology[] = [
       "Requires clean filtered water; clogged drippers reduce system efficacy",
       "Requires active SIM card with basic network reception at the tubewell"
     ],
+    maintenance_needs: "Flush solenoid valve diaphragm filters monthly; inspect starter contacts before kharif and rabi sowing seasons.",
     suitable_farm_size: "2 to 25 Acres",
     suitable_crops: ["Tomato", "Paddy", "Sugarcane", "Banana", "Pomegranate", "Cotton"],
     connectivity_and_power: "AC/DC hybrid power (connects to 3-phase pump or 12V backup solar battery). GSM SMS/IVR call control.",
@@ -94,6 +96,7 @@ export const VERIFIED_TECHNOLOGY_CATALOG: FarmingTechnology[] = [
       "Pumping volume decreases during heavily overcast monsoon days",
       "Requires secure installation to prevent panel theft or vandalization"
     ],
+    maintenance_needs: "Wipe dust off solar panels with soft cloth and clean water every 2 weeks; check pump intake screen every 6 months.",
     suitable_farm_size: "2 to 15 Acres (depending on water table depth)",
     suitable_crops: ["All crops (Wheat, Paddy, Mustard, Pulses, Vegetables)"],
     connectivity_and_power: "Pure Solar PV array with automatic MPPT tracking controller.",
@@ -128,6 +131,7 @@ export const VERIFIED_TECHNOLOGY_CATALOG: FarmingTechnology[] = [
       "Requires a 50HP+ tractor with dual-acting hydraulic spool valves",
       "Field must be ploughed and free of heavy stubble before leveling operation"
     ],
+    maintenance_needs: "Check hydraulic fluid levels weekly; lubricate bucket pivot bushings every 50 hours of operation; keep optical receiver lens clean and protected in storage box.",
     suitable_farm_size: "All farm sizes via Custom Hiring Centre (CHC) rental; purchase suitable only for CHC entrepreneurs",
     suitable_crops: ["Paddy", "Wheat", "Sugarcane", "Cotton", "Maize"],
     connectivity_and_power: "Powered by tractor 12V electrical and hydraulic system.",
@@ -162,6 +166,7 @@ export const VERIFIED_TECHNOLOGY_CATALOG: FarmingTechnology[] = [
       "Requires crop planted in uniform rows with at least 30cm spacing",
       "Not suitable for stony ground or heavily waterlogged clay soil"
     ],
+    maintenance_needs: "Brush dirt and dry grass off rotary tines after every field use; recharge lithium battery to 50-60% if storing off-season.",
     suitable_farm_size: "0.5 to 5 Acres",
     suitable_crops: ["Tomato", "Chili", "Soybean", "Maize", "Cotton", "Vegetables", "Pulses"],
     connectivity_and_power: "36V or 48V Lithium-ion swappable battery pack (2.5 to 3.5 hours run-time per charge).",
@@ -196,6 +201,7 @@ export const VERIFIED_TECHNOLOGY_CATALOG: FarmingTechnology[] = [
       "Requires calm wind conditions (< 15 km/h) to prevent spray drift",
       "High tree branches or low-hanging high-voltage wires obstruct automated flight paths"
     ],
+    maintenance_needs: "Managed entirely by certified CHC / FPO pilot (no farmer maintenance required for rental service).",
     suitable_farm_size: "Accessible for any acreage via local drone pilot booking",
     suitable_crops: ["Paddy", "Wheat", "Sugarcane", "Cotton", "Soybean", "Mustard"],
     connectivity_and_power: "High-capacity smart Lipo batteries charged via portable DG generator or farm solar station.",

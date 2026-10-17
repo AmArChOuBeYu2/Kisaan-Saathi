@@ -5,6 +5,9 @@ import { CurrentWeather, DailyForecast } from '../types';
 describe('Agricultural Advisory Engine', () => {
   const baseCurrent: CurrentWeather = {
     temp_c: 28,
+    apparent_temp_c: 29,
+    temp_min_today: 20,
+    temp_max_today: 32,
     humidity: 50,
     wind_kph: 10,
     weather_code: 1,
