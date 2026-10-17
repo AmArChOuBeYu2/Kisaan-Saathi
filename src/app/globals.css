@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbfbf9;
+  --foreground: #1c261e;
+  --card: #ffffff;
+  --card-foreground: #1c261e;
+  --primary: #1e5a22;
+  --primary-hover: #16461a;
+  --primary-light: #eaf3eb;
+  --earth-warm: #f4efe6;
+  --earth-border: #e2dcd0;
+  --muted: #5e6b5f;
+  --accent: #2d7a37;
+  --border: #e5e9e3;
+  --radius: 0.75rem;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Touch targets and accessibility */
+button, a, input, select, textarea {
+  min-height: 44px;
+}
+
+input[type="checkbox"], input[type="radio"] {
+  min-height: auto;
+}
+
+/* Print and offline styling */
+@media print {
+  header, nav, footer, .no-print {
+    display: none !important;
+  }
+}
