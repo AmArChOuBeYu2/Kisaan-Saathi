@@ -24,6 +24,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       const savedLang = localStorage.getItem('kisan_saathi_lang') as SupportedLanguage;
       if (savedLang && (savedLang === 'en' || savedLang === 'hi')) {
         setLanguageState(savedLang);
+        document.documentElement.lang = savedLang;
       }
     } catch {
       // Local storage not available (SSR or privacy mode)

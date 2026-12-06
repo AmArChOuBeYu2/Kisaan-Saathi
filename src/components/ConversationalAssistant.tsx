@@ -67,15 +67,14 @@ export function ConversationalAssistant({
       if (savedMsgs) {
         setMessages(JSON.parse(savedMsgs));
       } else {
-        // Welcoming greeting
-        const firstName = profile?.full_name ? profile.full_name.split(' ')[0] : (language === 'hi' ? 'किसान मित्र' : 'Farmer Friend');
+        const firstName = profile?.full_name ? profile.full_name.split(' ')[0] : '';
         setMessages([
           {
             id: 'welcome-msg',
             sender: 'assistant',
             text: language === 'hi'
-              ? `नमस्ते ${firstName}! मैं आपका डिजिटल कृषि साथी हूं। आप मुझसे फसल की बीमारी, मौसम, खाद की मात्रा, या सरकारी कृषि यंत्र सब्सिडी के बारे में बोलकर या लिखकर पूछ सकते हैं।`
-              : `Welcome ${firstName}! I am your Kisan Saathi. Ask me about crop symptoms, weather protection, irrigation schedules, or farm machinery subsidies by voice or text.`,
+              ? `नमस्ते${firstName ? ' ' + firstName : ' किसान मित्र'}! मैं आपका डिजिटल कृषि साथी हूं। आप मुझसे फसल की बीमारी, मौसम, खाद की मात्रा, या सरकारी कृषि यंत्र सब्सिडी के बारे में बोलकर या लिखकर पूछ सकते हैं।`
+              : `Welcome${firstName ? ' ' + firstName : ' Farmer Friend'}! I am your Kisan Saathi. Ask me about crop symptoms, weather protection, irrigation schedules, or farm machinery subsidies by voice or text.`,
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
           }
         ]);
@@ -103,7 +102,7 @@ export function ConversationalAssistant({
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 5 * 1024 * 1024) {
-      setError(language === 'hi' ? "फोटो का आकार 5MB से कम होना चाहिए।" : "Image size exceeds 5MB limit.");
+      setError(language === 'hi' ? "फोटो 5MB से कम होनी चाहिए।" : "Image size must be under 5MB.");
       return;
     }
     const reader = new FileReader();
@@ -118,15 +117,7 @@ export function ConversationalAssistant({
       ? 'क्या आप यह बातचीत साफ़ करना चाहते हैं?' 
       : 'Clear current conversation?';
     if (confirm(confirmText)) {
-      const resetMsg: ChatMessage = {
-        id: 'welcome-reset',
-        sender: 'assistant',
-        text: language === 'hi'
-          ? 'बातचीत रीसेट हो गई है। आप कोई भी नया प्रश्न पूछ सकते हैं।'
-          : 'Conversation cleared. Ask any new farming question.',
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      };
-      setMessages([resetMsg]);
+      setMessages([]);
       try {
         localStorage.removeItem('kisan_assistant_msgs');
       } catch {}
@@ -180,9 +171,8 @@ export function ConversationalAssistant({
     setIsLoading(true);
 
     try {
-      // Build conversation history for multi-turn context
       const historyPayload = updated
-        .filter(m => m.id !== 'welcome-msg' && m.id !== 'welcome-reset')
+        .filter(m => m.id !== 'welcome-msg')
         .slice(-6)
         .map(m => ({
           role: m.sender === 'user' ? ('user' as const) : ('assistant' as const),
@@ -193,7 +183,7 @@ export function ConversationalAssistant({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          query,
+          query: query || 'Analyze attached crop leaf image',
           language,
           profile: profile || undefined,
           image_url: sentImage || undefined,
@@ -202,7 +192,8 @@ export function ConversationalAssistant({
       });
 
       if (!response.ok) {
-        throw new Error(`Server returned ${response.status}`);
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.error || `Server returned ${response.status}`);
       }
 
       const data: FarmingAssistantResponse = await response.json();
@@ -220,7 +211,6 @@ export function ConversationalAssistant({
       try {
         localStorage.setItem('kisan_assistant_msgs', JSON.stringify(finalMessages.slice(-20)));
 
-        // Save to user records via unified history helper
         const historyItem = {
           id: `hist-${Date.now()}`,
           type: 'assistant_chat' as const,
@@ -236,7 +226,7 @@ export function ConversationalAssistant({
       setError(
         language === 'hi' 
           ? 'उत्तर प्राप्त करने में समस्या हुई। कृपया पुनः प्रयास करें।' 
-          : 'Failed to retrieve response. Please check your connection and retry.'
+          : 'Could not retrieve response. Please check your connection and retry.'
       );
     } finally {
       setIsLoading(false);
@@ -257,42 +247,40 @@ export function ConversationalAssistant({
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       
-      {/* Header and Farmer Context Pill */}
+      {/* Header and Farmer Context */}
       {!compactHeader && (
-        <div className="border-b border-neutral-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="border-b border-[#E5E7EB] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight flex items-center gap-2">
-              <Bot className="w-8 h-8 text-emerald-800" />
-              <span>{initialTitle || t.assistant.title}</span>
+            <h1 className="text-xl sm:text-2xl font-bold text-[#1C221D] tracking-tight">
+              {initialTitle || t.assistant.title}
             </h1>
-            <p className="mt-1 text-sm text-neutral-600">
+            <p className="text-xs sm:text-sm text-[#556358]">
               {initialSubtitle || t.assistant.subtitle}
             </p>
           </div>
 
-          {/* Active Context Banner */}
           <div className="flex items-center gap-2">
             {profile && (
               <Link
                 href="/profile"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-300 text-xs font-semibold text-emerald-950 hover:bg-emerald-100 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EDF4E9] text-xs font-medium text-[#1C221D] hover:bg-[#EDF4E9]/80 border border-[#4A7C59]/30 transition-colors"
                 title="Edit farm details in profile"
               >
-                <Sprout className="w-3.5 h-3.5 text-emerald-700" />
+                <Sprout className="w-3.5 h-3.5 text-[#1E4D2B]" />
                 <span>
-                  {profile.crops?.[0]?.name ? `${profile.crops[0].name} (${profile.crops[0].stage})` : 'Farm'}{' '}
+                  {profile.crops?.[0]?.name ? `${profile.crops[0].name}` : 'Farm'}{' '}
                   • {profile.district || profile.state || 'India'}
                 </span>
               </Link>
             )}
 
-            {messages.length > 2 && (
+            {messages.length > 1 && (
               <button
                 type="button"
                 onClick={handleClearChat}
-                className="p-1.5 rounded-lg text-neutral-400 hover:text-red-700 hover:bg-red-50 transition-colors"
+                className="min-h-[36px] p-2 rounded-xl text-[#556358] hover:text-[#DC2626] hover:bg-neutral-100 transition-colors"
                 title="Clear chat"
               >
                 <Trash2 className="w-4 h-4" />
@@ -302,12 +290,11 @@ export function ConversationalAssistant({
         </div>
       )}
 
-      {/* Suggested Questions Pills */}
-      {messages.length <= 2 && (
-        <div className="bg-emerald-50/70 border border-emerald-200/90 rounded-2xl p-4 sm:p-5 space-y-3">
-          <p className="text-xs font-bold text-emerald-900 uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-emerald-700" />
-            <span>{t.assistant.suggested_title}</span>
+      {/* Suggested Questions Chips */}
+      {messages.length <= 1 && (
+        <div className="space-y-1.5">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#556358]">
+            {t.assistant.suggested_title}
           </p>
           <div className="flex flex-wrap gap-2">
             {suggestedQuestions.map((q, idx) => (
@@ -318,7 +305,7 @@ export function ConversationalAssistant({
                   setInputValue(q);
                   handleSend(q);
                 }}
-                className="text-left text-xs sm:text-sm px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-100/80 text-emerald-950 border border-emerald-300 font-medium transition-colors shadow-2xs"
+                className="text-left text-xs px-3.5 py-2 rounded-xl bg-white border border-[#DCE4D8] hover:bg-[#EDF4E9] hover:border-[#4A7C59]/40 text-[#1C221D] transition-colors shadow-2xs"
               >
                 {q}
               </button>
@@ -328,57 +315,50 @@ export function ConversationalAssistant({
       )}
 
       {/* Message Stream */}
-      <div className="bg-white border border-neutral-200 rounded-3xl p-4 sm:p-6 min-h-[480px] max-h-[640px] overflow-y-auto space-y-6 shadow-xs">
+      <div className="bg-white border border-[#DCE4D8] rounded-2xl p-3 sm:p-5 min-h-[380px] max-h-[580px] overflow-y-auto space-y-4 shadow-xs">
         {messages.map((msg) => (
           <div
             key={msg.id}
-            className={`flex items-start gap-3 ${
+            className={`flex items-start gap-2.5 ${
               msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'
             }`}
           >
             {/* Avatar */}
             <div
-              className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center font-bold text-xs ${
+              className={`w-8 h-8 rounded-xl shrink-0 flex items-center justify-center font-bold text-xs shadow-2xs ${
                 msg.sender === 'user'
-                  ? 'bg-neutral-800 text-white'
-                  : 'bg-emerald-800 text-white shadow-xs'
+                  ? 'bg-[#1E4D2B] text-white'
+                  : 'bg-[#EDF4E9] text-[#1E4D2B] border border-[#4A7C59]/30'
               }`}
             >
-              {msg.sender === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-5 h-5" />}
+              {msg.sender === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
             </div>
 
             {/* Bubble Content */}
             <div
-              className={`max-w-[88%] sm:max-w-[82%] rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3 ${
+              className={`max-w-[88%] sm:max-w-[82%] rounded-2xl p-3.5 sm:p-4 text-xs sm:text-sm space-y-2.5 ${
                 msg.sender === 'user'
-                  ? 'bg-neutral-900 text-white rounded-tr-none'
-                  : 'bg-[#faf8f4] text-neutral-900 border border-[#e5dfd3] rounded-tl-none'
+                  ? 'bg-[#EDF4E9]/60 border border-[#4A7C59]/30 text-[#1C221D]'
+                  : 'bg-white border border-[#DCE4D8] text-[#1C221D] shadow-2xs'
               }`}
             >
-              {/* Optional user attached image */}
               {msg.image_url && (
-                <div className="rounded-xl overflow-hidden max-h-56 mb-2 border border-neutral-700">
+                <div className="rounded-xl overflow-hidden max-h-48 mb-2 border border-[#DCE4D8]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={msg.image_url} alt="Attached crop" className="w-full h-full object-cover" />
                 </div>
               )}
 
-              {/* Text message or structured answer */}
               {!msg.structured ? (
-                <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
-                  {msg.text}
-                </p>
+                <p className="leading-relaxed whitespace-pre-wrap">{msg.text}</p>
               ) : (
-                <div className="space-y-4">
+                <div className="space-y-3">
                   
-                  {/* AI Status / Provider Attribution Badge */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-neutral-200/60">
-                    <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
-                      msg.structured.is_live_ai
-                        ? 'text-emerald-800 bg-emerald-50 border-emerald-300'
-                        : 'text-amber-800 bg-amber-50 border-amber-300'
-                    }`}>
-                      {msg.structured.is_live_ai ? 'Live Gemini 2.5 Flash' : 'ICAR Agronomic Knowledge Base'}
+                  {/* Status & Audio */}
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E5E7EB]">
+                    <span className="text-[11px] font-semibold text-[#1E4D2B] bg-[#EDF4E9] px-2.5 py-0.5 rounded-full border border-[#4A7C59]/30 flex items-center gap-1">
+                      <Sparkles className="w-3 h-3 text-[#1E4D2B]" />
+                      <span>{msg.structured.is_live_ai ? 'Live AI Advisory' : 'ICAR Agronomic Rules'}</span>
                     </span>
 
                     <button
@@ -387,28 +367,26 @@ export function ConversationalAssistant({
                         `${msg.structured?.interpreted_problem}. ${msg.structured?.practical_next_steps?.join('. ')}`,
                         msg.id
                       )}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 hover:text-emerald-950 px-2.5 py-1 rounded-lg bg-emerald-100/50 hover:bg-emerald-100 transition-colors"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#1E4D2B] hover:text-[#163920] px-2.5 py-1 rounded-lg hover:bg-[#EDF4E9] transition-colors"
                       title="Listen aloud"
                     >
-                      <Volume2 className={`w-3.5 h-3.5 ${isSpeaking === msg.id ? 'animate-pulse text-emerald-700' : ''}`} />
+                      <Volume2 className={`w-3.5 h-3.5 ${isSpeaking === msg.id ? 'animate-pulse text-[#1E4D2B]' : ''}`} />
                       <span>{isSpeaking === msg.id ? (language === 'hi' ? 'रोकें' : 'Stop') : (language === 'hi' ? 'सुनें' : 'Listen')}</span>
                     </button>
                   </div>
 
-                  {/* Interpreted Problem */}
                   <div>
-                    <h3 className="text-base sm:text-lg font-bold text-emerald-950">
+                    <h3 className="text-sm sm:text-base font-bold text-[#1C221D]">
                       {msg.structured.interpreted_problem}
                     </h3>
                   </div>
 
-                  {/* Possible Causes */}
                   {msg.structured.possible_causes?.length > 0 && (
-                    <div className="space-y-1">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-700">
+                    <div className="space-y-0.5">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-[#556358]">
                         {t.assistant.structured.causes}
                       </h4>
-                      <ul className="list-disc pl-5 text-xs sm:text-sm space-y-1 text-neutral-800">
+                      <ul className="list-disc pl-4 text-xs space-y-0.5 text-[#1C221D]">
                         {msg.structured.possible_causes.map((c, i) => (
                           <li key={i}>{c}</li>
                         ))}
@@ -416,14 +394,13 @@ export function ConversationalAssistant({
                     </div>
                   )}
 
-                  {/* Recommended Field Checks */}
                   {msg.structured.recommended_checks?.length > 0 && (
-                    <div className="space-y-1 bg-white p-3.5 rounded-xl border border-neutral-200">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
+                    <div className="p-3 rounded-xl bg-[#EDF4E9] border border-[#4A7C59]/30 space-y-0.5">
+                      <h4 className="text-xs font-semibold text-[#1E4D2B] flex items-center gap-1">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#4A7C59]" />
                         <span>{t.assistant.structured.checks}</span>
                       </h4>
-                      <ul className="list-disc pl-5 text-xs sm:text-sm space-y-1 text-neutral-800">
+                      <ul className="list-disc pl-4 text-xs space-y-0.5 text-[#1C221D]">
                         {msg.structured.recommended_checks.map((ck, i) => (
                           <li key={i}>{ck}</li>
                         ))}
@@ -431,13 +408,12 @@ export function ConversationalAssistant({
                     </div>
                   )}
 
-                  {/* Practical Next Steps */}
                   {msg.structured.practical_next_steps?.length > 0 && (
-                    <div className="space-y-1">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-900">
+                    <div className="space-y-0.5">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-[#1E4D2B]">
                         {t.assistant.structured.steps}
                       </h4>
-                      <ol className="list-decimal pl-5 text-xs sm:text-sm space-y-1.5 text-neutral-800">
+                      <ol className="list-decimal pl-4 text-xs space-y-0.5 text-[#1C221D]">
                         {msg.structured.practical_next_steps.map((st, i) => (
                           <li key={i}>{st}</li>
                         ))}
@@ -445,13 +421,12 @@ export function ConversationalAssistant({
                     </div>
                   )}
 
-                  {/* Preventive Measures */}
                   {msg.structured.preventive_measures?.length > 0 && (
-                    <div className="space-y-1">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-700">
+                    <div className="space-y-0.5">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-[#556358]">
                         {t.assistant.structured.prevention}
                       </h4>
-                      <ul className="list-disc pl-5 text-xs sm:text-sm space-y-1 text-neutral-800">
+                      <ul className="list-disc pl-4 text-xs text-[#556358] space-y-0.5">
                         {msg.structured.preventive_measures.map((p, i) => (
                           <li key={i}>{p}</li>
                         ))}
@@ -459,11 +434,11 @@ export function ConversationalAssistant({
                     </div>
                   )}
 
-                  {/* Follow-up question chips */}
+                  {/* Follow-up chips */}
                   {msg.structured.follow_up_questions && msg.structured.follow_up_questions.length > 0 && (
-                    <div className="pt-2 border-t border-neutral-200 space-y-1.5">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 block">
-                        {language === 'hi' ? 'पूछें:' : 'Follow-up Questions:'}
+                    <div className="pt-2 border-t border-[#E5E7EB] space-y-1">
+                      <span className="text-[11px] font-medium text-[#556358] block">
+                        {language === 'hi' ? 'संबंधित प्रश्न:' : 'Related questions:'}
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {msg.structured.follow_up_questions.map((fq, i) => (
@@ -474,7 +449,7 @@ export function ConversationalAssistant({
                               setInputValue(fq);
                               handleSend(fq);
                             }}
-                            className="text-left text-xs px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition-colors"
+                            className="text-left text-xs px-2.5 py-1 rounded-lg bg-[#F7F8F5] hover:bg-[#EDF4E9] text-[#1C221D] border border-[#DCE4D8] transition-colors"
                           >
                             {fq}
                           </button>
@@ -483,94 +458,63 @@ export function ConversationalAssistant({
                     </div>
                   )}
 
-                  {/* Sources & Uncertainty */}
-                  <div className="pt-2 border-t border-neutral-200/80 flex flex-wrap items-center justify-between text-xs text-neutral-600 gap-2">
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-semibold">{t.assistant.structured.uncertainty}:</span>
-                      <span className="capitalize px-2 py-0.5 rounded-full bg-neutral-200 font-medium text-neutral-800 text-[11px]">
-                        {msg.structured.uncertainty}
-                      </span>
-                    </div>
-
-                    {msg.structured.sources && msg.structured.sources.length > 0 && (
-                      <div className="text-neutral-500 italic text-[11px]">
-                        {msg.structured.sources.join(" • ")}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Disclaimer */}
-                  <div className="bg-amber-50 p-2.5 rounded-xl border border-amber-200 text-xs text-amber-900 flex items-start gap-1.5">
-                    <ShieldAlert className="w-4 h-4 shrink-0 text-amber-700 mt-0.5" />
+                  {/* Calm Disclaimer */}
+                  <div className="bg-[#FFFBEB] p-2.5 rounded-xl border border-[#FDE68A] text-[11px] text-[#92400E] flex items-start gap-1.5">
+                    <ShieldAlert className="w-3.5 h-3.5 shrink-0 text-[#B45309] mt-0.5" />
                     <span>{msg.structured.disclaimer}</span>
                   </div>
                 </div>
               )}
 
-              <div
-                className={`text-[10px] mt-1 ${
-                  msg.sender === 'user' ? 'text-neutral-400 text-right' : 'text-neutral-500'
-                }`}
-              >
+              <div className="text-[10px] text-[#556358] text-right mt-1">
                 {msg.timestamp}
               </div>
             </div>
           </div>
         ))}
 
-        {/* Loading state */}
         {isLoading && (
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-emerald-800 text-white flex items-center justify-center font-bold text-xs">
-              <Bot className="w-5 h-5 animate-spin" />
-            </div>
-            <div className="bg-neutral-100 rounded-2xl p-4 text-xs sm:text-sm text-neutral-700 flex items-center gap-2">
-              <RefreshCw className="w-4 h-4 animate-spin text-emerald-800" />
-              <span>
-                {language === 'hi' 
-                  ? 'जेमिनी और कृषि नियमों द्वारा फसल का विश्लेषण किया जा रहा है...' 
-                  : 'Analyzing agricultural guidelines and preparing field advice...'}
-              </span>
-            </div>
+          <div className="p-3 bg-white border border-[#DCE4D8] rounded-xl flex items-center gap-2 text-xs text-[#556358]">
+            <RefreshCw className="w-3.5 h-3.5 text-[#1E4D2B] animate-spin" />
+            <span>{language === 'hi' ? 'कृषि सलाह तैयार की जा रही है...' : 'Preparing advice...'}</span>
           </div>
         )}
 
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Error state with retry */}
+      {/* Calm Error Banner */}
       {error && (
         <div 
           role="alert" 
-          className="p-3 bg-red-50 text-red-800 border border-red-200 rounded-xl text-sm flex items-center justify-between shadow-2xs"
+          className="p-3 bg-[#FEF2F2] border border-[#FCA5A5]/60 rounded-xl text-xs text-[#991B1B] flex items-center justify-between gap-2"
         >
-          <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
-            <span>{error}</span>
+          <div className="flex items-center gap-2 min-w-0">
+            <AlertCircle className="w-4 h-4 shrink-0 text-[#DC2626]" />
+            <span className="truncate">{error}</span>
           </div>
           <button
             type="button"
             onClick={handleRetry}
-            className="inline-flex items-center gap-1 px-3 py-1 bg-red-100 hover:bg-red-200 text-red-900 rounded-lg text-xs font-semibold transition-colors"
+            className="shrink-0 px-2.5 py-1.5 min-h-[36px] bg-white border border-[#FCA5A5] hover:bg-[#FEE2E2] text-[#991B1B] rounded-lg text-xs font-medium transition-colors"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
-            <span>{t.common.retry}</span>
+            {language === 'hi' ? 'पुनः प्रयास करें' : 'Retry'}
           </button>
         </div>
       )}
 
       {/* Attachment Preview */}
       {selectedImage && (
-        <div className="relative inline-flex items-center gap-2 p-2 bg-neutral-100 border border-neutral-300 rounded-xl">
-          <div className="w-12 h-12 rounded-lg overflow-hidden bg-neutral-200">
+        <div className="flex items-center gap-2 p-2 bg-white border border-[#DCE4D8] rounded-xl">
+          <div className="w-10 h-10 rounded-lg overflow-hidden bg-neutral-200 shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={selectedImage} alt="Selected preview" className="w-full h-full object-cover" />
+            <img src={selectedImage} alt="Crop preview" className="w-full h-full object-cover" />
           </div>
-          <span className="text-xs text-neutral-700 font-medium">Crop photo attached</span>
+          <span className="text-xs text-[#1C221D] truncate flex-1 font-medium">Image attached</span>
           <button
             type="button"
             onClick={() => setSelectedImage(null)}
-            className="p-1 hover:bg-neutral-200 rounded-full text-neutral-600"
+            className="p-1.5 hover:bg-neutral-100 rounded-lg text-[#556358]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -578,7 +522,7 @@ export function ConversationalAssistant({
       )}
 
       {/* Input Box with Voice & Send */}
-      <div className="bg-white border border-neutral-300 rounded-3xl p-3 shadow-xs focus-within:ring-2 focus-within:ring-emerald-700 transition-all">
+      <div className="bg-white border border-[#DCE4D8] rounded-2xl p-3 shadow-xs space-y-2 focus-within:ring-2 focus-within:ring-[#1E4D2B] focus-within:border-[#1E4D2B] transition-all">
         <textarea
           value={inputValue}
           onChange={handleInputChange}
@@ -590,12 +534,11 @@ export function ConversationalAssistant({
           }}
           placeholder={t.assistant.placeholder}
           rows={2}
-          className="w-full resize-none border-0 bg-transparent text-sm sm:text-base text-neutral-900 placeholder:text-neutral-500 focus:outline-none px-1"
+          className="w-full resize-none border-0 bg-transparent text-base sm:text-sm text-[#1C221D] placeholder:text-[#9CA3AF] focus:outline-none"
         />
 
-        <div className="flex items-center justify-between pt-2 border-t border-neutral-100">
-          <div className="flex items-center gap-1 sm:gap-2">
-            {/* Hidden file input */}
+        <div className="flex items-center justify-between pt-2 border-t border-[#E5E7EB]">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <input
               type="file"
               ref={fileInputRef}
@@ -607,12 +550,12 @@ export function ConversationalAssistant({
               type="button"
               onClick={() => fileInputRef.current?.click()}
               aria-label="Attach crop leaf photo"
-              className="p-2.5 rounded-full text-neutral-600 hover:text-emerald-800 hover:bg-neutral-100 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] hover:bg-[#EDF4E9]/50 text-xs font-medium"
             >
-              <Paperclip className="w-5 h-5" />
+              <Paperclip className="w-4 h-4 text-[#556358]" />
+              <span className="hidden sm:inline">{language === 'hi' ? 'फोटो' : 'Photo'}</span>
             </button>
 
-            {/* Voice input button */}
             <VoiceInputButton
               onTranscript={(transcript) => {
                 setInputValue((prev) => (prev ? `${prev} ${transcript}` : transcript));
@@ -624,20 +567,13 @@ export function ConversationalAssistant({
             type="button"
             onClick={() => handleSend()}
             disabled={isLoading || (!inputValue.trim() && !selectedImage)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-emerald-800 text-white font-bold text-sm hover:bg-emerald-900 transition-colors disabled:opacity-40 disabled:cursor-not-allowed shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+            className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1E4D2B] text-white font-medium text-xs sm:text-sm hover:bg-[#163920] transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
           >
             <span>{t.assistant.send}</span>
             <Send className="w-4 h-4" />
           </button>
         </div>
       </div>
-
-      {/* Safety & KVK Extension Footer Note */}
-      <p className="text-center text-[11px] text-neutral-500">
-        {language === 'hi'
-          ? 'किसान साथी सलाह मार्गदर्शन हेतु है। गंभीर कीट प्रकोप में नजदीकी कृषि विज्ञान केंद्र (KVK) से संपर्क करें।'
-          : 'Kisan Saathi recommendations are for guidance. Consult your nearest Krishi Vigyan Kendra (KVK) for critical field decisions.'}
-      </p>
 
     </div>
   );

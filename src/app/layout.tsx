@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Suspense } from "react";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { AuthProvider } from "@/context/AuthContext";
@@ -10,8 +9,8 @@ import { OfflineBanner } from "@/components/OfflineBanner";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  themeColor: "#1e5a22",
+  maximumScale: 5,
+  themeColor: "#1E4D2B",
 };
 
 export const metadata: Metadata = {
@@ -20,6 +19,10 @@ export const metadata: Metadata = {
   keywords: ["farming", "agriculture", "kisan", "crop disease", "weather advisory", "solar pump", "drip irrigation", "India"],
   authors: [{ name: "Kisan Saathi Team" }],
   manifest: "/manifest.json",
+  icons: {
+    icon: "/logo.svg",
+    apple: "/logo.svg",
+  },
 };
 
 export default function RootLayout({
@@ -30,16 +33,14 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased">
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/logo.svg" type="image/svg+xml" />
       </head>
-      <body className="min-h-full flex flex-col bg-[#fbfbf9] text-[#1c261e] antialiased">
+      <body className="min-h-full flex flex-col bg-[#F7F8F5] text-[#1C221D] antialiased selection:bg-[#EDF4E9] selection:text-[#1E4D2B]">
         <LanguageProvider>
           <AuthProvider>
             <OfflineBanner />
-            <Suspense fallback={<header className="h-16 bg-white border-b border-neutral-200" />}>
-              <Navigation />
-            </Suspense>
-            <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <Navigation />
+            <main className="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-28 md:pb-12">
               {children}
             </main>
             <Footer />

@@ -62,8 +62,8 @@ export function CropImageUploader({ onImageSelected, imageDataUrl }: CropImageUp
       />
 
       {imageDataUrl ? (
-        <div className="relative border border-emerald-300 rounded-xl overflow-hidden bg-white shadow-sm p-3">
-          <div className="relative h-64 w-full bg-neutral-100 rounded-lg overflow-hidden flex items-center justify-center">
+        <div className="relative border border-[#E2E6DF] rounded-2xl overflow-hidden bg-white shadow-xs p-3">
+          <div className="relative h-56 sm:h-64 w-full bg-[#F7F8F5] rounded-xl overflow-hidden flex items-center justify-center border border-[#E2E6DF]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={imageDataUrl}
@@ -71,21 +71,21 @@ export function CropImageUploader({ onImageSelected, imageDataUrl }: CropImageUp
               className="object-contain w-full h-full"
             />
           </div>
-          <div className="flex items-center justify-between mt-3 pt-2 border-t border-neutral-100">
+          <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-[#E2E6DF] gap-2">
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-emerald-800 bg-emerald-50 hover:bg-emerald-100 rounded-lg border border-emerald-200 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-[#1C221D] bg-white hover:bg-neutral-50 rounded-xl border border-[#E2E6DF] transition-colors min-h-[44px]"
             >
-              <RefreshCw className="w-4 h-4" />
+              <RefreshCw className="w-3.5 h-3.5 text-[#1E4D2B]" />
               <span>Replace Photo</span>
             </button>
             <button
               type="button"
               onClick={handleRemove}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-red-700 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-red-700 bg-red-50 hover:bg-red-100 rounded-xl border border-red-200 transition-colors min-h-[44px]"
             >
-              <X className="w-4 h-4" />
+              <X className="w-3.5 h-3.5" />
               <span>Remove</span>
             </button>
           </div>
@@ -102,19 +102,19 @@ export function CropImageUploader({ onImageSelected, imageDataUrl }: CropImageUp
           tabIndex={0}
           role="button"
           aria-label={t.scan.upload_cta}
-          className="border-2 border-dashed border-emerald-300 hover:border-emerald-600 bg-emerald-50/50 hover:bg-emerald-50 rounded-xl p-8 text-center cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          className="border-2 border-dashed border-[#E2E6DF] hover:border-[#1E4D2B] bg-[#F7F8F5] hover:bg-white rounded-2xl p-5 sm:p-8 text-center cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-[#1E4D2B]"
         >
           <div className="flex flex-col items-center justify-center gap-2">
-            <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mb-1 shadow-inner">
-              <Camera className="w-7 h-7" />
+            <div className="w-12 h-12 rounded-full bg-[#EDF4E9] text-[#1E4D2B] flex items-center justify-center mb-1">
+              <Camera className="w-6 h-6" />
             </div>
-            <p className="text-base font-semibold text-emerald-950">
+            <p className="text-sm font-semibold text-[#1C221D]">
               {t.scan.upload_cta}
             </p>
-            <p className="text-xs text-neutral-600 max-w-sm mt-0.5">
+            <p className="text-xs text-[#5E665D] max-w-sm mt-0.5">
               {t.scan.upload_hint}
             </p>
-            <div className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-800 text-white rounded-lg text-sm font-medium hover:bg-emerald-900 shadow-sm">
+            <div className="mt-2 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#1E4D2B] hover:bg-[#163A20] text-white rounded-xl text-xs sm:text-sm font-medium shadow-xs transition-colors min-h-[44px]">
               <UploadCloud className="w-4 h-4" />
               <span>Choose Photo or Camera</span>
             </div>
@@ -125,7 +125,7 @@ export function CropImageUploader({ onImageSelected, imageDataUrl }: CropImageUp
       {error && (
         <div 
           role="alert" 
-          className="mt-3 p-3 bg-red-50 text-red-800 border border-red-200 rounded-lg text-sm flex items-start gap-2"
+          className="mt-3 p-3 bg-red-50 text-red-800 border border-red-200 rounded-xl text-xs flex items-start gap-2"
         >
           <AlertCircle className="w-4 h-4 shrink-0 text-red-600 mt-0.5" />
           <span>{error}</span>

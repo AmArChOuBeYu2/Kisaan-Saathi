@@ -21,6 +21,11 @@ import { CROPS_CATALOG, SOIL_TYPES, IRRIGATION_METHODS } from '@/lib/constants/c
 export default function ProfilePage() {
   const { t, language, setLanguage } = useLanguage();
   const { user, profile, updateProfile, signOut } = useAuth();
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const [fullName, setFullName] = useState(profile?.full_name || '');
   const [prefLang, setPrefLang] = useState<'en' | 'hi'>(profile?.preferred_language || language);
@@ -99,34 +104,34 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 pb-12">
+    <div className="max-w-4xl mx-auto space-y-6 pb-12">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-neutral-200 pb-4">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#E5E7EB] pb-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight flex items-center gap-2">
-            <User className="w-8 h-8 text-emerald-800" />
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#1C221D] tracking-tight flex items-center gap-2.5">
+            <User className="w-7 h-7 text-[#1E4D2B]" />
             <span>{t.profile.title}</span>
           </h1>
-          <p className="mt-1 text-sm text-neutral-600">
+          <p className="mt-1 text-sm text-[#556358]">
             {t.profile.subtitle}
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          {user ? (
+          {isMounted && user ? (
             <button
               type="button"
               onClick={signOut}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white hover:bg-neutral-50 text-[#1C221D] border border-[#DCE4D8] transition-colors shadow-xs"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="w-4 h-4 text-[#556358]" />
               <span>{t.nav.logout}</span>
             </button>
           ) : (
             <Link
               href="/auth/login"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-800 hover:bg-emerald-900 text-white transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#1E4D2B] hover:bg-[#163920] text-white transition-colors shadow-xs"
             >
               <LogIn className="w-4 h-4" />
               <span>{t.nav.login}</span>
@@ -136,31 +141,31 @@ export default function ProfilePage() {
       </div>
 
       {saveSuccess && (
-        <div role="status" className="p-4 bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-2xl flex items-center gap-2 shadow-2xs">
-          <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
-          <span className="font-semibold text-sm">{t.profile.saved_success}</span>
+        <div role="status" className="p-3.5 bg-[#EDF4E9] text-[#1C221D] border border-[#4A7C59]/30 rounded-xl flex items-center gap-2 shadow-2xs">
+          <CheckCircle2 className="w-4 h-4 text-[#4A7C59] shrink-0" />
+          <span className="font-semibold text-xs sm:text-sm">{t.profile.saved_success}</span>
         </div>
       )}
 
       {error && (
-        <div role="alert" className="p-4 bg-red-50 text-red-900 border border-red-200 rounded-2xl flex items-center gap-2">
-          <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
-          <span className="text-sm">{error}</span>
+        <div role="alert" className="p-3.5 bg-red-50 text-red-900 border border-red-200 rounded-xl flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          <span className="text-xs sm:text-sm">{error}</span>
         </div>
       )}
 
-      <form onSubmit={handleSave} className="bg-white border border-neutral-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+      <form onSubmit={handleSave} className="bg-white border border-[#DCE4D8] rounded-2xl p-5 sm:p-7 shadow-xs space-y-5">
         
         {/* Section 1: Basic Identity */}
-        <div className="space-y-4">
-          <h2 className="text-sm font-bold text-neutral-900 uppercase tracking-wider text-emerald-900">
+        <div className="space-y-3.5">
+          <h2 className="text-xs font-bold text-[#1C221D] uppercase tracking-wider">
             {language === 'hi' ? '१. किसान की बुनियादी जानकारी' : '1. Basic Farmer Information'}
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-bold text-neutral-800 mb-1">
-                {t.profile.full_name} <span className="text-red-600">*</span>
+              <label className="block text-xs font-semibold text-[#556358] mb-1">
+                {t.profile.full_name} <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -168,18 +173,18 @@ export default function ProfilePage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Ramesh Kumar / रमेश कुमार"
-                className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-neutral-800 mb-1">
+              <label className="block text-xs font-semibold text-[#556358] mb-1">
                 {t.profile.language_pref}
               </label>
               <select
                 value={prefLang}
                 onChange={(e) => setPrefLang(e.target.value as any)}
-                className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
               >
                 <option value="en">English</option>
                 <option value="hi">हिन्दी (Hindi)</option>
@@ -189,16 +194,16 @@ export default function ProfilePage() {
         </div>
 
         {/* Section 2: Location */}
-        <div className="space-y-4 pt-4 border-t border-neutral-100">
-          <h2 className="text-sm font-bold text-neutral-900 uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
-            <MapPin className="w-4 h-4 text-emerald-700" />
+        <div className="space-y-3.5 pt-4 border-t border-[#E5E7EB]">
+          <h2 className="text-xs font-bold text-[#1C221D] uppercase tracking-wider flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5 text-[#1E4D2B]" />
             <span>{language === 'hi' ? '२. खेत का स्थान (मौसम व मिट्टी हेतु)' : '2. Farm Location'}</span>
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <div>
-              <label className="block text-xs font-bold text-neutral-800 mb-1">
-                {t.profile.state} <span className="text-red-600">*</span>
+              <label className="block text-xs font-semibold text-[#556358] mb-1">
+                {t.profile.state} <span className="text-red-500">*</span>
               </label>
               <select
                 value={selectedState}
@@ -209,7 +214,7 @@ export default function ProfilePage() {
                     setSelectedDistrict(st.districts[0].name);
                   }
                 }}
-                className="w-full px-3 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
               >
                 {INDIAN_AGRICULTURAL_REGIONS.map(st => (
                   <option key={st.state} value={st.state}>
@@ -220,13 +225,13 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-neutral-800 mb-1">
-                {t.profile.district} <span className="text-red-600">*</span>
+              <label className="block text-xs font-semibold text-[#556358] mb-1">
+                {t.profile.district} <span className="text-red-500">*</span>
               </label>
               <select
                 value={selectedDistrict}
                 onChange={(e) => setSelectedDistrict(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
               >
                 {districts.map(d => (
                   <option key={d.name} value={d.name}>
@@ -237,7 +242,7 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-neutral-800 mb-1">
+              <label className="block text-xs font-semibold text-[#556358] mb-1">
                 {t.profile.village}
               </label>
               <input
@@ -245,23 +250,23 @@ export default function ProfilePage() {
                 value={village}
                 onChange={(e) => setVillage(e.target.value)}
                 placeholder="e.g. Nilokheri / निलोखेड़ी"
-                className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
               />
             </div>
           </div>
         </div>
 
         {/* Section 3: Crops and Acreage */}
-        <div className="space-y-4 pt-4 border-t border-neutral-100">
-          <h2 className="text-sm font-bold text-neutral-900 uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
-            <Sprout className="w-4 h-4 text-emerald-700" />
+        <div className="space-y-3.5 pt-4 border-t border-[#E5E7EB]">
+          <h2 className="text-xs font-bold text-[#1C221D] uppercase tracking-wider flex items-center gap-1.5">
+            <Sprout className="w-3.5 h-3.5 text-[#4A7C59]" />
             <span>{language === 'hi' ? '३. मुख्य फसल व जमीन का रकबा' : '3. Land Size & Primary Crop'}</span>
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3.5">
             <div className="sm:col-span-2 flex gap-2">
               <div className="flex-1">
-                <label className="block text-xs font-bold text-neutral-800 mb-1">
+                <label className="block text-xs font-semibold text-[#556358] mb-1">
                   {t.profile.farm_size}
                 </label>
                 <input
@@ -270,17 +275,17 @@ export default function ProfilePage() {
                   min={0.5}
                   value={farmSize}
                   onChange={(e) => setFarmSize(parseFloat(e.target.value) || 1)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
                 />
               </div>
-              <div className="w-28">
-                <label className="block text-xs font-bold text-neutral-800 mb-1">
+              <div className="w-32">
+                <label className="block text-xs font-semibold text-[#556358] mb-1">
                   {t.profile.unit}
                 </label>
                 <select
                   value={farmUnit}
                   onChange={(e) => setFarmUnit(e.target.value as any)}
-                  className="w-full px-2 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                  className="w-full px-2 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
                 >
                   <option value="acres">Acres (एकड़)</option>
                   <option value="bigha">Bigha (बीघा)</option>
@@ -291,13 +296,13 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-neutral-800 mb-1">
+              <label className="block text-xs font-semibold text-[#556358] mb-1">
                 Primary Crop
               </label>
               <select
                 value={primaryCrop}
                 onChange={(e) => setPrimaryCrop(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
               >
                 {CROPS_CATALOG.map(c => (
                   <option key={c.id} value={c.name}>
@@ -308,13 +313,13 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-neutral-800 mb-1">
+              <label className="block text-xs font-semibold text-[#556358] mb-1">
                 Growth Stage
               </label>
               <select
                 value={primaryStage}
                 onChange={(e) => setPrimaryStage(e.target.value as any)}
-                className="w-full px-3 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
               >
                 <option value="sowing">Sowing / बुवाई</option>
                 <option value="vegetative">Vegetative / बढ़वार</option>
@@ -327,21 +332,21 @@ export default function ProfilePage() {
         </div>
 
         {/* Section 4: Irrigation, Soil & Budget */}
-        <div className="space-y-4 pt-4 border-t border-neutral-100">
-          <h2 className="text-sm font-bold text-neutral-900 uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
-            <Droplet className="w-4 h-4 text-emerald-700" />
+        <div className="space-y-3.5 pt-4 border-t border-[#E5E7EB]">
+          <h2 className="text-xs font-bold text-[#1C221D] uppercase tracking-wider flex items-center gap-1.5">
+            <Droplet className="w-3.5 h-3.5 text-[#1E4D2B]" />
             <span>{language === 'hi' ? '४. सिंचाई, मिट्टी व उपकरण बजट' : '4. Irrigation, Soil & Equipment Budget'}</span>
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <div>
-              <label className="block text-xs font-bold text-neutral-800 mb-1">
+              <label className="block text-xs font-semibold text-[#556358] mb-1">
                 {t.profile.irrigation_method}
               </label>
               <select
                 value={irrigation}
                 onChange={(e) => setIrrigation(e.target.value as any)}
-                className="w-full px-3 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
               >
                 {IRRIGATION_METHODS.map(m => (
                   <option key={m.id} value={m.id}>{m.name}</option>
@@ -350,13 +355,13 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-neutral-800 mb-1">
+              <label className="block text-xs font-semibold text-[#556358] mb-1">
                 {t.profile.soil_type}
               </label>
               <select
                 value={soil}
                 onChange={(e) => setSoil(e.target.value as any)}
-                className="w-full px-3 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
               >
                 {SOIL_TYPES.map(s => (
                   <option key={s.id} value={s.id}>{s.name}</option>
@@ -365,7 +370,7 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-neutral-800 mb-1">
+              <label className="block text-xs font-semibold text-[#556358] mb-1">
                 {t.profile.equipment_budget}
               </label>
               <input
@@ -373,18 +378,18 @@ export default function ProfilePage() {
                 step={5000}
                 value={budget}
                 onChange={(e) => setBudget(parseInt(e.target.value, 10) || 0)}
-                className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
               />
             </div>
           </div>
         </div>
 
         {/* Submit */}
-        <div className="pt-4 border-t border-neutral-200 flex justify-end">
+        <div className="pt-4 border-t border-[#E5E7EB] flex justify-end">
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow-sm transition-colors disabled:opacity-50"
+            className="min-h-[44px] inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#1E4D2B] hover:bg-[#163920] text-white font-medium text-sm shadow-xs transition-colors disabled:opacity-50"
           >
             <Save className="w-4 h-4" />
             <span>{saving ? 'Saving...' : t.profile.save_button}</span>

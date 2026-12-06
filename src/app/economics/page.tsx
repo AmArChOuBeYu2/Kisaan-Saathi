@@ -92,43 +92,43 @@ function EconomicsContent() {
   ]);
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8">
+    <div className="max-w-5xl mx-auto space-y-6">
       
       {/* Header */}
-      <div className="border-b border-neutral-200 pb-4">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight flex items-center gap-2">
-          <Calculator className="w-8 h-8 text-emerald-800" />
+      <div className="border-b border-[#E5E7EB] pb-4">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#1C221D] tracking-tight flex items-center gap-2.5">
+          <Calculator className="w-7 h-7 text-[#1E4D2B]" />
           <span>{t.economics.title}</span>
         </h1>
-        <p className="mt-1 text-sm text-neutral-600">
+        <p className="mt-1 text-sm text-[#556358]">
           {t.economics.subtitle}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         {/* Left Inputs Form (5 cols) */}
-        <div className="lg:col-span-5 bg-white border border-neutral-200 rounded-3xl p-6 shadow-xs space-y-5">
-          <h2 className="text-base font-bold text-neutral-900 border-b border-neutral-100 pb-3">
+        <div className="lg:col-span-5 bg-white border border-[#DCE4D8] rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
+          <h2 className="text-sm font-bold text-[#1C221D] border-b border-[#E5E7EB] pb-3">
             {t.economics.calculator_card}
           </h2>
 
-          <div className="space-y-4 text-xs sm:text-sm">
+          <div className="space-y-3.5 text-xs sm:text-sm">
             <div>
-              <label className="block font-bold text-neutral-800 mb-1">
+              <label className="block text-xs font-semibold text-[#556358] mb-1">
                 {t.economics.equipment_name}
               </label>
               <input
                 type="text"
                 value={equipmentName}
                 onChange={(e) => setEquipmentName(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-neutral-800 mb-1">
+                <label className="block text-xs font-semibold text-[#556358] mb-1">
                   {t.economics.farm_size}
                 </label>
                 <input
@@ -137,12 +137,12 @@ function EconomicsContent() {
                   step={0.5}
                   value={farmSize}
                   onChange={(e) => setFarmSize(parseFloat(e.target.value) || 1)}
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-neutral-800 mb-1">
+                <label className="block text-xs font-semibold text-[#556358] mb-1">
                   {t.economics.seasonal_input_cost}
                 </label>
                 <input
@@ -150,14 +150,14 @@ function EconomicsContent() {
                   step={1000}
                   value={seasonalCost}
                   onChange={(e) => setSeasonalCost(parseInt(e.target.value, 10) || 0)}
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-neutral-800 mb-1">
+                <label className="block text-xs font-semibold text-[#556358] mb-1">
                   {t.economics.equipment_cost}
                 </label>
                 <input
@@ -165,12 +165,12 @@ function EconomicsContent() {
                   step={1000}
                   value={equipmentCost}
                   onChange={(e) => setEquipmentCost(parseInt(e.target.value, 10) || 0)}
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-neutral-800 mb-1">
+                <label className="block text-xs font-semibold text-[#556358] mb-1">
                   {t.economics.subsidy_pct}
                 </label>
                 <input
@@ -179,13 +179,13 @@ function EconomicsContent() {
                   max={80}
                   value={subsidyPct}
                   onChange={(e) => setSubsidyPct(parseInt(e.target.value, 10) || 0)}
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-bold text-neutral-800 mb-1">
+              <label className="block text-xs font-semibold text-[#556358] mb-1">
                 {t.economics.annual_maintenance}
               </label>
               <input
@@ -193,20 +193,20 @@ function EconomicsContent() {
                 step={500}
                 value={annualMaintenance}
                 onChange={(e) => setAnnualMaintenance(parseInt(e.target.value, 10) || 0)}
-                className="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
               />
             </div>
 
             {/* Savings Sliders */}
-            <div className="pt-3 border-t border-neutral-200 space-y-3">
-              <span className="block font-bold text-neutral-900 text-xs uppercase tracking-wider">
+            <div className="pt-3 border-t border-[#E5E7EB] space-y-3">
+              <span className="block font-semibold text-[#556358] text-xs uppercase tracking-wider">
                 {t.economics.savings_header}
               </span>
 
               <div>
-                <div className="flex justify-between text-xs text-neutral-700 mb-1">
+                <div className="flex justify-between text-xs text-[#1C221D] mb-1 font-medium">
                   <span>Water & Pumping Electricity</span>
-                  <span className="font-bold">{waterSavingsPct}%</span>
+                  <span className="font-bold text-[#1E4D2B]">{waterSavingsPct}%</span>
                 </div>
                 <input
                   type="range"
@@ -214,14 +214,14 @@ function EconomicsContent() {
                   max={60}
                   value={waterSavingsPct}
                   onChange={(e) => setWaterSavingsPct(parseInt(e.target.value, 10))}
-                  className="w-full accent-emerald-800"
+                  className="w-full accent-[#1E4D2B] cursor-pointer"
                 />
               </div>
 
               <div>
-                <div className="flex justify-between text-xs text-neutral-700 mb-1">
+                <div className="flex justify-between text-xs text-[#1C221D] mb-1 font-medium">
                   <span>Fertilizer & Chemicals</span>
-                  <span className="font-bold">{fertilizerSavingsPct}%</span>
+                  <span className="font-bold text-[#1E4D2B]">{fertilizerSavingsPct}%</span>
                 </div>
                 <input
                   type="range"
@@ -229,14 +229,14 @@ function EconomicsContent() {
                   max={50}
                   value={fertilizerSavingsPct}
                   onChange={(e) => setFertilizerSavingsPct(parseInt(e.target.value, 10))}
-                  className="w-full accent-emerald-800"
+                  className="w-full accent-[#1E4D2B] cursor-pointer"
                 />
               </div>
 
               <div>
-                <div className="flex justify-between text-xs text-neutral-700 mb-1">
+                <div className="flex justify-between text-xs text-[#1C221D] mb-1 font-medium">
                   <span>Labour / De-weeding</span>
-                  <span className="font-bold">{labourSavingsPct}%</span>
+                  <span className="font-bold text-[#1E4D2B]">{labourSavingsPct}%</span>
                 </div>
                 <input
                   type="range"
@@ -244,14 +244,14 @@ function EconomicsContent() {
                   max={60}
                   value={labourSavingsPct}
                   onChange={(e) => setLabourSavingsPct(parseInt(e.target.value, 10))}
-                  className="w-full accent-emerald-800"
+                  className="w-full accent-[#1E4D2B] cursor-pointer"
                 />
               </div>
 
               <div>
-                <div className="flex justify-between text-xs text-neutral-700 mb-1">
+                <div className="flex justify-between text-xs text-[#1C221D] mb-1 font-medium">
                   <span>Diesel / Fuel</span>
-                  <span className="font-bold">{dieselSavingsPct}%</span>
+                  <span className="font-bold text-[#1E4D2B]">{dieselSavingsPct}%</span>
                 </div>
                 <input
                   type="range"
@@ -259,14 +259,14 @@ function EconomicsContent() {
                   max={60}
                   value={dieselSavingsPct}
                   onChange={(e) => setDieselSavingsPct(parseInt(e.target.value, 10))}
-                  className="w-full accent-emerald-800"
+                  className="w-full accent-[#1E4D2B] cursor-pointer"
                 />
               </div>
 
               <div>
-                <div className="flex justify-between text-xs text-neutral-700 mb-1">
+                <div className="flex justify-between text-xs text-[#1C221D] mb-1 font-medium">
                   <span>{t.economics.yield_boost}</span>
-                  <span className="font-bold">{yieldBoostPct}%</span>
+                  <span className="font-bold text-[#4A7C59]">{yieldBoostPct}%</span>
                 </div>
                 <input
                   type="range"
@@ -274,7 +274,7 @@ function EconomicsContent() {
                   max={30}
                   value={yieldBoostPct}
                   onChange={(e) => setYieldBoostPct(parseInt(e.target.value, 10))}
-                  className="w-full accent-emerald-800"
+                  className="w-full accent-[#4A7C59] cursor-pointer"
                 />
               </div>
             </div>
@@ -283,71 +283,71 @@ function EconomicsContent() {
 
         {/* Right Calculation Results Display (7 cols) */}
         {result && (
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-5">
             
             {/* Main Payback Card */}
-            <div className="bg-gradient-to-br from-emerald-900 to-[#143d19] text-white rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
+            <div className="bg-white border border-[#DCE4D8] rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#1E4D2B] bg-[#EDF4E9] px-2.5 py-1 rounded-md border border-[#4A7C59]/30">
                   {t.economics.results_title}
                 </span>
-                <h3 className="text-2xl font-black text-white mt-1">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#1C221D] mt-2">
                   {result.input.equipment_name}
                 </h3>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-emerald-800/50 p-4 rounded-2xl border border-emerald-700/60">
-                  <span className="text-xs text-emerald-200 block">{t.economics.net_cost}</span>
-                  <span className="text-2xl font-black text-white block mt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="bg-[#F7F8F5] p-4 rounded-xl border border-[#DCE4D8]">
+                  <span className="text-xs text-[#556358] block font-medium">{t.economics.net_cost}</span>
+                  <span className="text-2xl font-bold text-[#1C221D] block mt-1">
                     ₹{result.net_equipment_cost.toLocaleString('en-IN')}
                   </span>
                   {result.subsidy_amount > 0 && (
-                    <span className="text-[11px] text-emerald-300">
+                    <span className="text-xs text-[#556358] block mt-0.5">
                       (Govt subsidy saved: ₹{result.subsidy_amount.toLocaleString('en-IN')})
                     </span>
                   )}
                 </div>
 
-                <div className="bg-emerald-800/50 p-4 rounded-2xl border border-emerald-700/60">
-                  <span className="text-xs text-emerald-200 block">{t.economics.net_annual_benefit}</span>
-                  <span className="text-2xl font-black text-emerald-200 block mt-1">
+                <div className="bg-[#F7F8F5] p-4 rounded-xl border border-[#DCE4D8]">
+                  <span className="text-xs text-[#556358] block font-medium">{t.economics.net_annual_benefit}</span>
+                  <span className="text-2xl font-bold text-[#1E4D2B] block mt-1">
                     +₹{result.net_annual_benefit.toLocaleString('en-IN')}
                   </span>
-                  <span className="text-[11px] text-emerald-300">
+                  <span className="text-xs text-[#556358] block mt-0.5">
                     / year after maintenance
                   </span>
                 </div>
               </div>
 
               {/* Payback Banner */}
-              <div className="bg-white text-neutral-900 p-5 rounded-2xl shadow-sm flex items-center justify-between">
+              <div className="bg-[#EDF4E9] border border-[#4A7C59]/30 p-4 sm:p-5 rounded-xl shadow-2xs flex items-center justify-between">
                 <div>
-                  <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider block">
+                  <span className="text-xs font-semibold text-[#556358] uppercase tracking-wider block">
                     {t.economics.payback_period}
                   </span>
-                  <span className="text-2xl sm:text-3xl font-black text-emerald-950">
+                  <span className="text-xl sm:text-2xl font-bold text-[#1C221D]">
                     {result.payback_period_years < 10 
                       ? `${result.payback_period_years} Years (~${result.payback_period_seasons} crop seasons)` 
                       : 'More than 5 Years'}
                   </span>
                 </div>
-                <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-                  <Clock className="w-6 h-6" />
+                <div className="w-11 h-11 rounded-full bg-white text-[#1E4D2B] border border-[#4A7C59]/30 flex items-center justify-center shrink-0">
+                  <Clock className="w-5 h-5" />
                 </div>
               </div>
 
               {/* Multi-year cumulative benefit */}
-              <div className="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-emerald-800">
-                <div>
-                  <span className="text-emerald-300">{t.economics.three_yr_roi}:</span>
-                  <span className="font-bold text-white block text-sm">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-3 border-t border-[#E5E7EB]">
+                <div className="bg-[#F7F8F5] p-3 rounded-xl border border-[#DCE4D8]">
+                  <span className="text-[#556358]">{t.economics.three_yr_roi}:</span>
+                  <span className="font-bold text-[#1E4D2B] block text-base mt-0.5">
                     {result.three_year_net_benefit >= 0 ? '+' : ''}₹{result.three_year_net_benefit.toLocaleString('en-IN')}
                   </span>
                 </div>
-                <div>
-                  <span className="text-emerald-300">{t.economics.five_yr_roi}:</span>
-                  <span className="font-bold text-white block text-sm">
+                <div className="bg-[#F7F8F5] p-3 rounded-xl border border-[#DCE4D8]">
+                  <span className="text-[#556358]">{t.economics.five_yr_roi}:</span>
+                  <span className="font-bold text-[#1E4D2B] block text-base mt-0.5">
                     {result.five_year_net_benefit >= 0 ? '+' : ''}₹{result.five_year_net_benefit.toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -355,23 +355,23 @@ function EconomicsContent() {
             </div>
 
             {/* Assumptions & Method Transparency */}
-            <div className="bg-white border border-neutral-200 rounded-3xl p-6 shadow-xs space-y-4">
-              <h4 className="text-sm font-bold text-neutral-900 uppercase tracking-wider flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+            <div className="bg-white border border-[#DCE4D8] rounded-2xl p-5 sm:p-6 shadow-xs space-y-3.5">
+              <h4 className="text-xs font-bold text-[#556358] uppercase tracking-wider flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-[#4A7C59]" />
                 <span>{t.economics.methodology}</span>
               </h4>
 
-              <div className="space-y-2 text-xs text-neutral-700">
+              <div className="space-y-1.5 text-xs text-[#1C221D]">
                 {result.assumptions.map((assump, idx) => (
                   <div key={idx} className="flex items-start gap-2">
-                    <span className="font-bold text-emerald-800">•</span>
+                    <span className="font-bold text-[#4A7C59]">•</span>
                     <span>{assump}</span>
                   </div>
                 ))}
               </div>
 
               {/* Disclaimer */}
-              <div className="mt-4 p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
+              <div className="mt-3 p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-950 flex items-start gap-2">
                 <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                 <span>{result.disclaimer}</span>
               </div>

@@ -8,9 +8,15 @@ interface VoiceInputButtonProps {
   onTranscript: (text: string) => void;
   className?: string;
   disabled?: boolean;
+  showLabel?: boolean;
 }
 
-export function VoiceInputButton({ onTranscript, className = "", disabled = false }: VoiceInputButtonProps) {
+export function VoiceInputButton({ 
+  onTranscript, 
+  className = "", 
+  disabled = false,
+  showLabel = true 
+}: VoiceInputButtonProps) {
   const [isListening, setIsListening] = useState(false);
   const [isSupported, setIsSupported] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -65,7 +71,7 @@ export function VoiceInputButton({ onTranscript, className = "", disabled = fals
         if (event.error === 'not-allowed') {
           setErrorMessage("Microphone access denied. Please allow microphone permissions.");
         } else {
-          setErrorMessage("Could not capture speech. Please try speaking closer or type your query.");
+          setErrorMessage("Could not capture speech. Please speak closer or type your query.");
         }
         setTimeout(() => setErrorMessage(null), 5000);
       };
@@ -89,30 +95,31 @@ export function VoiceInputButton({ onTranscript, className = "", disabled = fals
         type="button"
         onClick={toggleListening}
         disabled={disabled}
-        aria-label={isListening ? "Stop voice recording" : "Start speaking question"}
-        className={`relative inline-flex items-center justify-center p-2.5 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-600 ${
+        aria-label={isListening ? "Stop voice recording" : "Start voice input"}
+        className={`relative inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1E4D2B] min-h-[44px] ${
           isListening 
-            ? "bg-red-600 text-white animate-pulse shadow-md" 
-            : "bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200"
+            ? "bg-red-50 text-red-700 border border-red-300 animate-pulse" 
+            : "bg-white text-[#1C221D] hover:bg-[#EDF4E9]/60 border border-[#E2E6DF]"
         } ${className} ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
       >
         {isListening ? (
-          <MicOff className="w-5 h-5 shrink-0" />
+          <MicOff className="w-4 h-4 text-red-600 shrink-0" />
         ) : (
-          <Mic className="w-5 h-5 shrink-0" />
+          <Mic className="w-4 h-4 text-[#1E4D2B] shrink-0" />
+        )}
+        {showLabel && (
+          <span>
+            {isListening 
+              ? (language === 'hi' ? 'सुन रहे हैं...' : 'Listening...') 
+              : (language === 'hi' ? 'बोलकर पूछें' : 'Voice')}
+          </span>
         )}
       </button>
-
-      {isListening && (
-        <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-neutral-900 text-white text-xs px-2 py-0.5 rounded whitespace-nowrap shadow-sm pointer-events-none">
-          {t.assistant.listening}
-        </span>
-      )}
 
       {errorMessage && (
         <div 
           role="alert" 
-          className="absolute bottom-full mb-2 left-0 z-20 w-64 p-2 bg-red-50 text-red-800 border border-red-200 rounded text-xs shadow-md flex items-start gap-1.5"
+          className="absolute bottom-full mb-2 left-0 z-30 w-64 p-2 bg-red-50 text-red-800 border border-red-200 rounded-lg text-xs shadow-md flex items-start gap-1.5"
         >
           <AlertCircle className="w-4 h-4 shrink-0 text-red-600 mt-0.5" />
           <span>{errorMessage}</span>

@@ -84,54 +84,54 @@ export default function TechnologyDiscoveryPage() {
   ];
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8">
+    <div className="max-w-6xl mx-auto space-y-6">
       
       {/* Header */}
-      <div className="border-b border-neutral-200 pb-4">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight flex items-center gap-2">
-          <Cpu className="w-8 h-8 text-emerald-800" />
+      <div className="border-b border-[#E5E7EB] pb-4">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#1C221D] tracking-tight flex items-center gap-2.5">
+          <Cpu className="w-7 h-7 text-[#1E4D2B]" />
           <span>{t.tech.title}</span>
         </h1>
-        <p className="mt-1 text-sm text-neutral-600">
+        <p className="mt-1 text-sm text-[#556358]">
           {t.tech.subtitle}
         </p>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white border border-neutral-200 rounded-2xl p-5 shadow-xs space-y-4">
+      <div className="bg-white border border-[#DCE4D8] rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
         
         {/* Search */}
         <form onSubmit={handleSearchSubmit} className="flex gap-2">
           <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#556358]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={language === 'hi' ? "उपकरण, लाभ या उद्देश्य खोजें (उदा. ड्रिप, सोलर, सेंसर, वीडर)..." : "Search tool, sensor, or purpose (e.g., drip, solar, sensor, weeder)..."}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none"
+              className="w-full pl-10 pr-4 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
             />
           </div>
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm transition-colors flex items-center gap-1.5"
+            className="min-h-[44px] px-4 sm:px-5 py-2.5 rounded-xl bg-[#1E4D2B] hover:bg-[#163920] text-white font-medium text-sm transition-colors flex items-center gap-1.5 shadow-xs shrink-0"
           >
             <Search className="w-4 h-4" />
-            <span>{language === 'hi' ? 'खोजें' : 'Search'}</span>
+            <span className="hidden xs:inline">{language === 'hi' ? 'खोजें' : 'Search'}</span>
           </button>
         </form>
 
         {/* Categories Pills */}
-        <div className="flex flex-wrap gap-2 pt-2 border-t border-neutral-100">
+        <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#E5E7EB]">
           {categories.map((cat) => (
             <button
               key={cat.id}
               type="button"
               onClick={() => setCategory(cat.id as any)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+              className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
                 category === cat.id
-                  ? 'bg-emerald-800 text-white shadow-xs'
-                  : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+                  ? 'bg-[#1E4D2B] text-white shadow-xs'
+                  : 'bg-[#F7F8F5] text-[#1C221D] border border-[#DCE4D8] hover:bg-[#EDF4E9]'
               }`}
             >
               {cat.label}
@@ -142,13 +142,13 @@ export default function TechnologyDiscoveryPage() {
         {/* Detailed Filters: Budget, Ownership, Crop, Location, Farm Size */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2">
           <div>
-            <label className="block text-xs font-bold text-neutral-700 mb-1">
+            <label className="block text-xs font-semibold text-[#556358] mb-1">
               {t.tech.filter_budget}
             </label>
             <select
               value={maxBudget}
               onChange={(e) => setMaxBudget(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-white text-xs text-neutral-800 focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              className="w-full px-3 py-2 min-h-[40px] rounded-xl border border-[#DCE4D8] bg-white text-base sm:text-xs text-[#1C221D] focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
             >
               <option value="">{language === 'hi' ? 'कोई बजट सीमा नहीं' : 'Any Budget'}</option>
               <option value="5000">₹5,000 से कम (Under ₹5k)</option>
@@ -160,13 +160,13 @@ export default function TechnologyDiscoveryPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-neutral-700 mb-1">
+            <label className="block text-xs font-semibold text-[#556358] mb-1">
               {t.tech.filter_ownership}
             </label>
             <select
               value={ownershipFilter}
               onChange={(e) => setOwnershipFilter(e.target.value as any)}
-              className="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-white text-xs text-neutral-800 focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              className="w-full px-3 py-2 min-h-[40px] rounded-xl border border-[#DCE4D8] bg-white text-base sm:text-xs text-[#1C221D] focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
             >
               <option value="all">{language === 'hi' ? 'सभी विकल्प' : 'All (Purchase & Rental)'}</option>
               <option value="rental_chc">Custom Hiring Centre (CHC Rental)</option>
@@ -176,7 +176,7 @@ export default function TechnologyDiscoveryPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-neutral-700 mb-1">
+            <label className="block text-xs font-semibold text-[#556358] mb-1">
               {language === 'hi' ? 'फसल अनुसार' : 'Target Crop'}
             </label>
             <input
@@ -184,13 +184,13 @@ export default function TechnologyDiscoveryPage() {
               value={selectedCrop}
               onChange={(e) => setSelectedCrop(e.target.value)}
               placeholder="e.g. Wheat, Cotton..."
-              className="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-white text-xs text-neutral-800 focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              className="w-full px-3 py-2 min-h-[40px] rounded-xl border border-[#DCE4D8] bg-white text-base sm:text-xs text-[#1C221D] focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-neutral-700 mb-1 flex items-center gap-1">
-              <MapPin className="w-3 h-3 text-neutral-500" />
+            <label className="block text-xs font-semibold text-[#556358] mb-1 flex items-center gap-1">
+              <MapPin className="w-3 h-3 text-[#1E4D2B]" />
               <span>{language === 'hi' ? 'राज्य / ज़िला' : 'State / District'}</span>
             </label>
             <input
@@ -198,18 +198,18 @@ export default function TechnologyDiscoveryPage() {
               value={locationFilter}
               onChange={(e) => setLocationFilter(e.target.value)}
               placeholder="e.g. Karnal, Haryana"
-              className="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-white text-xs text-neutral-800 focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              className="w-full px-3 py-2 min-h-[40px] rounded-xl border border-[#DCE4D8] bg-white text-base sm:text-xs text-[#1C221D] focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-neutral-700 mb-1">
+            <label className="block text-xs font-semibold text-[#556358] mb-1">
               {language === 'hi' ? 'खेत का आकार' : 'Farm Size'}
             </label>
             <select
               value={farmSizeFilter}
               onChange={(e) => setFarmSizeFilter(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-white text-xs text-neutral-800 focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              className="w-full px-3 py-2 min-h-[40px] rounded-xl border border-[#DCE4D8] bg-white text-base sm:text-xs text-[#1C221D] focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
             >
               <option value="">{language === 'hi' ? 'सभी आकार' : 'Any Farm Size'}</option>
               <option value="1">1 to 2 Acres (Small)</option>
@@ -223,88 +223,88 @@ export default function TechnologyDiscoveryPage() {
 
       {/* Technology Cards Grid */}
       {isLoading ? (
-        <div className="p-12 text-center text-sm text-neutral-600 bg-white rounded-2xl border border-neutral-200 space-y-3">
-          <RefreshCw className="w-6 h-6 text-emerald-800 animate-spin mx-auto" />
+        <div className="p-12 text-center text-sm text-[#556358] bg-white rounded-2xl border border-[#DCE4D8] space-y-3">
+          <RefreshCw className="w-6 h-6 text-[#1E4D2B] animate-spin mx-auto" />
           <p>{language === 'hi' ? 'कृषि उपकरणों एवं योजनाओं की जांच की जा रही है...' : 'Discovering verified agricultural innovations...'}</p>
         </div>
       ) : technologies.length === 0 ? (
-        <div className="p-12 text-center bg-white rounded-2xl border border-neutral-200 space-y-2">
-          <p className="font-bold text-neutral-800">
+        <div className="p-12 text-center bg-white rounded-2xl border border-[#DCE4D8] space-y-2">
+          <p className="font-semibold text-[#1C221D]">
             {language === 'hi' ? 'आपके फ़िल्टर से मेल खाता कोई उपकरण नहीं मिला।' : 'No tools found matching your filters.'}
           </p>
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-[#556358]">
             {language === 'hi' ? 'कृपया बजट या श्रेणी का दायरा बढ़ाएं।' : 'Try broadening your budget, crop, or category selection.'}
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {technologies.map((tech) => (
             <div
               key={tech.id}
-              className={`bg-white border rounded-2xl p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-5 ${
-                tech.is_live_search ? 'border-blue-200 ring-1 ring-blue-100' : 'border-neutral-200'
+              className={`bg-white border rounded-2xl p-5 sm:p-6 shadow-xs hover:shadow-sm transition-all flex flex-col justify-between space-y-4 ${
+                tech.is_live_search ? 'border-[#4A7C59]/40 ring-1 ring-[#4A7C59]/20' : 'border-[#DCE4D8]'
               }`}
             >
-              <div className="space-y-4">
+              <div className="space-y-3.5">
                 
                 {/* Title, Category Badge, and Live Search Flag */}
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1C221D] bg-[#EDF4E9] px-2.5 py-0.5 rounded-full border border-[#4A7C59]/30">
                         {tech.category.replace('_', ' ')}
                       </span>
                       {tech.is_live_search ? (
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-blue-800 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200 flex items-center gap-1">
-                          <Sparkles className="w-3 h-3 text-blue-600" />
-                          <span>Live Web Discovery</span>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1E4D2B] bg-[#EDF4E9] px-2 py-0.5 rounded-full border border-[#4A7C59]/30 flex items-center gap-1">
+                          <Sparkles className="w-3 h-3 text-[#1E4D2B]" />
+                          <span>Live Discovery</span>
                         </span>
                       ) : (
-                        <span className="text-[11px] font-medium text-neutral-600 bg-neutral-100 px-2 py-0.5 rounded-full flex items-center gap-1">
-                          <ShieldCheck className="w-3 h-3 text-emerald-700" />
+                        <span className="text-[11px] font-medium text-[#556358] bg-[#F7F8F5] px-2 py-0.5 rounded-full border border-[#DCE4D8] flex items-center gap-1">
+                          <ShieldCheck className="w-3 h-3 text-[#4A7C59]" />
                           <span>Verified ICAR / SMAM</span>
                         </span>
                       )}
                     </div>
 
-                    <h2 className="text-lg font-bold text-neutral-900 leading-snug">
+                    <h2 className="text-base sm:text-lg font-bold text-[#1C221D] leading-snug">
                       {language === 'hi' ? tech.hindi_name : tech.name}
                     </h2>
-                    <p className="text-xs text-neutral-500 font-medium">
+                    <p className="text-xs text-[#556358] font-medium">
                       {tech.name}
                     </p>
                   </div>
 
-                  <div className="text-right shrink-0">
-                    <span className="text-xs text-neutral-500 block">Indicative Cost</span>
-                    <span className="text-base font-black text-emerald-900">
+                  <div className="sm:text-right shrink-0 bg-[#F7F8F5] sm:bg-transparent p-2.5 sm:p-0 rounded-xl sm:rounded-none border sm:border-0 border-[#DCE4D8]">
+                    <span className="text-xs text-[#556358] block">Indicative Cost</span>
+                    <span className="text-base sm:text-lg font-bold text-[#1E4D2B]">
                       ₹{tech.indicative_price_inr.min.toLocaleString('en-IN')}
                       {tech.indicative_price_inr.max > tech.indicative_price_inr.min && ` - ₹${tech.indicative_price_inr.max.toLocaleString('en-IN')}`}
                     </span>
-                    <span className="text-[10px] text-neutral-400 block mt-0.5">
+                    <span className="text-[10px] text-[#556358] block mt-0.5">
                       {tech.indicative_price_inr.verified_date ? `Verified ${tech.indicative_price_inr.verified_date}` : 'Estimated'}
                     </span>
                   </div>
                 </div>
 
                 {/* Purpose and How it works */}
-                <div className="bg-[#fbfbf9] p-3.5 rounded-xl border border-neutral-200/80 space-y-1.5 text-xs text-neutral-800">
-                  <p><span className="font-bold text-neutral-900">Purpose:</span> {tech.purpose}</p>
-                  <p><span className="font-bold text-neutral-900">How it works:</span> {tech.how_it_works}</p>
+                <div className="bg-[#F7F8F5] p-3.5 rounded-xl border border-[#DCE4D8] space-y-1.5 text-xs text-[#1C221D]">
+                  <p><span className="font-semibold text-[#1C221D]">Purpose:</span> {tech.purpose}</p>
+                  <p><span className="font-semibold text-[#1C221D]">How it works:</span> {tech.how_it_works}</p>
                   {tech.indicative_price_inr.notes && (
-                    <p className="text-neutral-500 italic pt-1 border-t border-neutral-200/50">
-                      <span className="font-medium not-italic text-neutral-700">Cost note:</span> {tech.indicative_price_inr.notes}
+                    <p className="text-[#556358] italic pt-1 border-t border-[#DCE4D8]">
+                      <span className="font-medium not-italic text-[#1C221D]">Cost note:</span> {tech.indicative_price_inr.notes}
                     </p>
                   )}
                 </div>
 
                 {/* Practical Benefits */}
                 <div className="space-y-1">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-900 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#1C221D] flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#4A7C59]" />
                     <span>{t.tech.benefits}</span>
                   </h4>
-                  <ul className="list-disc pl-5 text-xs text-neutral-700 space-y-1">
+                  <ul className="list-disc pl-5 text-xs text-[#556358] space-y-1">
                     {tech.benefits.map((b, i) => (
                       <li key={i}>{b}</li>
                     ))}
@@ -313,11 +313,11 @@ export default function TechnologyDiscoveryPage() {
 
                 {/* Limitations */}
                 <div className="space-y-1">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-amber-900 flex items-center gap-1">
-                    <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-amber-950 flex items-center gap-1">
+                    <AlertTriangle className="w-3.5 h-3.5 text-amber-700" />
                     <span>{t.tech.limitations}</span>
                   </h4>
-                  <ul className="list-disc pl-5 text-xs text-neutral-600 space-y-1">
+                  <ul className="list-disc pl-5 text-xs text-[#556358] space-y-1">
                     {tech.limitations.map((l, i) => (
                       <li key={i}>{l}</li>
                     ))}
@@ -326,7 +326,7 @@ export default function TechnologyDiscoveryPage() {
 
                 {/* Maintenance Needs if available */}
                 {tech.maintenance_needs && (
-                  <div className="bg-amber-50/50 p-3 rounded-xl border border-amber-200/60 text-xs text-amber-950 space-y-1">
+                  <div className="bg-amber-50/60 p-3 rounded-xl border border-amber-200/60 text-xs text-amber-950 space-y-1">
                     <div className="font-bold flex items-center gap-1.5 text-amber-900">
                       <Wrench className="w-3.5 h-3.5 text-amber-700" />
                       <span>{language === 'hi' ? 'देखभाल व मेंटेनेंस:' : 'Maintenance & Upkeep:'}</span>
@@ -336,19 +336,19 @@ export default function TechnologyDiscoveryPage() {
                 )}
 
                 {/* Power & Low Cost Alternatives */}
-                <div className="text-xs text-neutral-600 space-y-1 pt-2 border-t border-neutral-100">
-                  <p><span className="font-semibold text-neutral-800">Power / Connectivity:</span> {tech.connectivity_and_power}</p>
-                  <p><span className="font-semibold text-neutral-800">Farm Size:</span> {tech.suitable_farm_size}</p>
+                <div className="text-xs text-[#556358] space-y-1 pt-2 border-t border-[#E5E7EB]">
+                  <p><span className="font-semibold text-[#1C221D]">Power / Connectivity:</span> {tech.connectivity_and_power}</p>
+                  <p><span className="font-semibold text-[#1C221D]">Farm Size:</span> {tech.suitable_farm_size}</p>
                   {tech.lower_cost_alternatives.length > 0 && (
-                    <p><span className="font-semibold text-neutral-800">Lower-Cost Alternative:</span> {tech.lower_cost_alternatives.join(", ")}</p>
+                    <p><span className="font-semibold text-[#1C221D]">Lower-Cost Alternative:</span> {tech.lower_cost_alternatives.join(", ")}</p>
                   )}
                   {tech.subsidy_schemes && tech.subsidy_schemes.length > 0 && (
-                    <p className="text-emerald-800 font-semibold">
+                    <p className="text-[#1E4D2B] font-medium">
                       <span>Subsidies: </span> {tech.subsidy_schemes.join(" • ")}
                     </p>
                   )}
                   {tech.indicative_price_inr.source && (
-                    <p className="text-[10px] text-neutral-400">
+                    <p className="text-[10px] text-[#556358]">
                       Reference: {tech.indicative_price_inr.source}
                     </p>
                   )}
@@ -357,12 +357,12 @@ export default function TechnologyDiscoveryPage() {
               </div>
 
               {/* Action Buttons: Economics Link */}
-              <div className="pt-4 border-t border-neutral-100 flex items-center justify-between gap-3">
+              <div className="pt-3.5 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3">
                 <Link
                   href={`/economics?name=${encodeURIComponent(tech.name)}&cost=${tech.indicative_price_inr.min}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold transition-colors"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#EDF4E9] hover:bg-[#1E4D2B] hover:text-white text-[#1E4D2B] border border-[#4A7C59]/30 text-xs font-semibold transition-colors shadow-2xs"
                 >
-                  <Calculator className="w-3.5 h-3.5 text-emerald-700" />
+                  <Calculator className="w-4 h-4" />
                   <span>{language === 'hi' ? 'खर्च-बचत का हिसाब लगाएं' : 'Evaluate Payback & ROI'}</span>
                 </Link>
 
@@ -371,10 +371,10 @@ export default function TechnologyDiscoveryPage() {
                     href={tech.source_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-neutral-500 hover:text-neutral-800"
+                    className="min-h-[44px] inline-flex items-center gap-1 text-xs text-[#556358] hover:text-[#1C221D] px-2 py-2"
                   >
                     <span>Scheme Info</span>
-                    <ExternalLink className="w-3 h-3" />
+                    <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
               </div>

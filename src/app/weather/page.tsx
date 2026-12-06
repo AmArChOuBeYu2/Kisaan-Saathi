@@ -107,53 +107,56 @@ export default function WeatherPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8">
+    <div className="max-w-5xl mx-auto space-y-6">
       
       {/* Header */}
-      <div className="border-b border-neutral-200 pb-4">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight flex items-center gap-2">
-          <CloudSun className="w-8 h-8 text-emerald-800" />
+      <div className="border-b border-[#E5E7EB] pb-4">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#1C221D] tracking-tight flex items-center gap-2.5">
+          <CloudSun className="w-7 h-7 text-[#1E4D2B]" />
           <span>{t.weather.title}</span>
         </h1>
-        <p className="mt-1 text-sm text-neutral-600">
+        <p className="mt-1 text-sm text-[#556358]">
           {t.weather.subtitle}
         </p>
       </div>
 
       {/* Location Search Bar & GPS Button */}
       <div className="space-y-2">
-        <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
+        <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-2.5">
           <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#556358]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t.weather.search_placeholder}
-              className="w-full pl-11 pr-4 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none"
+              className="w-full pl-10 pr-4 py-2.5 min-h-[44px] rounded-xl border border-[#DCE4D8] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-1 focus:ring-[#1E4D2B] focus:outline-none"
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="px-6 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm transition-colors shadow-xs"
-          >
-            {language === 'hi' ? 'मौसम खोजें' : 'Search Location'}
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="flex-1 sm:flex-none min-h-[44px] px-5 py-2.5 rounded-xl bg-[#1E4D2B] hover:bg-[#163920] text-white font-medium text-sm transition-colors shadow-xs flex items-center justify-center"
+            >
+              {language === 'hi' ? 'मौसम खोजें' : 'Search Location'}
+            </button>
 
-          <button
-            type="button"
-            onClick={handleUseLocation}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 border border-neutral-300 font-semibold text-sm transition-colors"
-          >
-            <Navigation className="w-4 h-4 text-emerald-800" />
-            <span>{t.weather.use_gps}</span>
-          </button>
+            <button
+              type="button"
+              onClick={handleUseLocation}
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#EDF4E9]/50 text-[#1C221D] border border-[#DCE4D8] font-medium text-sm transition-colors shadow-xs"
+            >
+              <Navigation className="w-4 h-4 text-[#1E4D2B]" />
+              <span className="hidden xs:inline">{t.weather.use_gps}</span>
+              <span className="xs:hidden">GPS</span>
+            </button>
+          </div>
         </form>
 
         {locPermissionError && (
-          <p className="text-xs text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-200">
+          <p className="text-xs text-amber-900 bg-amber-50 p-3 rounded-xl border border-amber-200">
             {locPermissionError}
           </p>
         )}
@@ -161,15 +164,15 @@ export default function WeatherPage() {
 
       {/* Error state */}
       {error && (
-        <div role="alert" className="p-4 bg-red-50 text-red-800 border border-red-200 rounded-xl text-sm flex items-center justify-between">
+        <div role="alert" className="p-3.5 bg-red-50 text-red-800 border border-red-200 rounded-xl text-sm flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
             <span>{error}</span>
           </div>
           <button
             type="button"
             onClick={() => fetchWeather()}
-            className="px-3 py-1 bg-red-100 rounded-lg text-xs font-bold text-red-900 hover:bg-red-200"
+            className="px-3 py-1.5 min-h-[36px] bg-red-100 rounded-lg text-xs font-semibold text-red-900 hover:bg-red-200"
           >
             {t.common.retry}
           </button>
@@ -178,9 +181,9 @@ export default function WeatherPage() {
 
       {/* Loading state */}
       {isLoading && (
-        <div className="bg-white border border-neutral-200 rounded-2xl p-12 text-center space-y-3">
-          <RefreshCw className="w-8 h-8 text-emerald-800 animate-spin mx-auto" />
-          <p className="text-sm font-semibold text-neutral-700">
+        <div className="bg-white border border-[#DCE4D8] rounded-2xl p-12 text-center space-y-3">
+          <RefreshCw className="w-7 h-7 text-[#1E4D2B] animate-spin mx-auto" />
+          <p className="text-sm font-medium text-[#556358]">
             {language === 'hi' ? 'वास्तविक उपग्रह व मौसम पूर्वानुमान प्राप्त किया जा रहा है...' : 'Fetching live Open-Meteo agricultural forecast...'}
           </p>
         </div>
@@ -188,23 +191,23 @@ export default function WeatherPage() {
 
       {/* Main Weather Data Display */}
       {!isLoading && weatherData && (
-        <div className="space-y-8">
+        <div className="space-y-6">
           
           {/* Current Conditions Card */}
-          <div className="bg-gradient-to-br from-emerald-900 to-[#123116] text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-emerald-800/80 pb-4">
+          <div className="bg-white border border-[#DCE4D8] rounded-2xl p-5 sm:p-7 shadow-xs">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4">
               <div>
-                <div className="flex items-center gap-2 text-emerald-300 text-sm font-semibold">
+                <div className="flex items-center gap-1.5 text-[#1E4D2B] text-sm font-semibold">
                   <MapPin className="w-4 h-4" />
                   <span>{weatherData.location.name}</span>
                 </div>
-                <p className="text-2xl sm:text-3xl font-extrabold mt-1 text-white">
+                <p className="text-2xl sm:text-3xl font-bold mt-1 text-[#1C221D]">
                   {weatherData.current.condition_text}
                 </p>
               </div>
 
-              <div className="flex items-center gap-1.5 text-xs text-emerald-200/80 bg-emerald-800/50 px-3 py-1.5 rounded-full border border-emerald-700">
-                <Clock className="w-3.5 h-3.5" />
+              <div className="flex items-center gap-1.5 text-xs text-[#556358] bg-[#F7F8F5] px-3 py-1.5 rounded-full border border-[#DCE4D8]">
+                <Clock className="w-3.5 h-3.5 text-[#4A7C59]" />
                 <span>
                   {language === 'hi' ? 'अद्यतन: ' : 'Updated: '} 
                   {new Date(weatherData.fetched_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
@@ -213,52 +216,52 @@ export default function WeatherPage() {
             </div>
 
             {/* Metrics Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
-              <div className="bg-emerald-800/40 border border-emerald-700/60 rounded-2xl p-4">
-                <span className="text-xs text-emerald-200 block">{t.weather.current_temp}</span>
-                <span className="text-3xl font-black text-white mt-1 block">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-5">
+              <div className="bg-[#F7F8F5] border border-[#DCE4D8] rounded-xl p-3.5 sm:p-4">
+                <span className="text-xs text-[#556358] block font-medium">{t.weather.current_temp}</span>
+                <span className="text-2xl sm:text-3xl font-bold text-[#1C221D] mt-1 block">
                   {weatherData.current.temp_c}°C
                 </span>
                 {weatherData.current.apparent_temp_c !== undefined && (
-                  <span className="text-[11px] text-emerald-300 block mt-0.5">
+                  <span className="text-xs text-[#556358] block mt-0.5">
                     {language === 'hi' ? 'महसूस:' : 'Feels like:'} {weatherData.current.apparent_temp_c}°C
                   </span>
                 )}
               </div>
 
-              <div className="bg-emerald-800/40 border border-emerald-700/60 rounded-2xl p-4">
-                <span className="text-xs text-emerald-200 block flex items-center gap-1">
-                  <Thermometer className="w-3.5 h-3.5" />
-                  <span>{language === 'hi' ? 'आज का न्यूनतम / अधिकतम' : 'Today Min / Max'}</span>
+              <div className="bg-[#F7F8F5] border border-[#DCE4D8] rounded-xl p-3.5 sm:p-4">
+                <span className="text-xs text-[#556358] block font-medium flex items-center gap-1">
+                  <Thermometer className="w-3.5 h-3.5 text-[#4A7C59]" />
+                  <span>{language === 'hi' ? 'न्यूनतम / अधिकतम' : 'Min / Max'}</span>
                 </span>
-                <span className="text-2xl sm:text-3xl font-black text-white mt-1 block">
+                <span className="text-2xl sm:text-3xl font-bold text-[#1C221D] mt-1 block">
                   {weatherData.current.temp_min_today}° - {weatherData.current.temp_max_today}°C
                 </span>
-                <span className="text-[11px] text-emerald-300 block mt-0.5">
-                  {language === 'hi' ? 'तापमान विस्तार' : 'Daily Range'}
+                <span className="text-xs text-[#556358] block mt-0.5">
+                  {language === 'hi' ? 'आज का विस्तार' : 'Daily Range'}
                 </span>
               </div>
 
-              <div className="bg-emerald-800/40 border border-emerald-700/60 rounded-2xl p-4">
-                <span className="text-xs text-emerald-200 block flex items-center gap-1">
-                  <Droplets className="w-3.5 h-3.5" />
+              <div className="bg-[#F7F8F5] border border-[#DCE4D8] rounded-xl p-3.5 sm:p-4">
+                <span className="text-xs text-[#556358] block font-medium flex items-center gap-1">
+                  <Droplets className="w-3.5 h-3.5 text-[#1E4D2B]" />
                   <span>{t.weather.humidity} & {t.weather.wind}</span>
                 </span>
-                <span className="text-2xl sm:text-3xl font-black text-white mt-1 block">
+                <span className="text-2xl sm:text-3xl font-bold text-[#1C221D] mt-1 block">
                   {weatherData.current.humidity}%
                 </span>
-                <span className="text-[11px] text-emerald-300 flex items-center gap-1 mt-0.5">
-                  <Wind className="w-3 h-3" />
-                  <span>{weatherData.current.wind_kph} km/h wind</span>
+                <span className="text-xs text-[#556358] flex items-center gap-1 mt-0.5">
+                  <Wind className="w-3 h-3 text-[#4A7C59]" />
+                  <span>{weatherData.current.wind_kph} km/h</span>
                 </span>
               </div>
 
-              <div className="bg-emerald-800/40 border border-emerald-700/60 rounded-2xl p-4">
-                <span className="text-xs text-emerald-200 block">{t.weather.rain_chance}</span>
-                <span className="text-3xl font-black text-white mt-1 block">
+              <div className="bg-[#F7F8F5] border border-[#DCE4D8] rounded-xl p-3.5 sm:p-4">
+                <span className="text-xs text-[#556358] block font-medium">{t.weather.rain_chance}</span>
+                <span className="text-2xl sm:text-3xl font-bold text-[#1C221D] mt-1 block">
                   {weatherData.daily_forecast[0]?.rain_probability ?? 0}%
                 </span>
-                <span className="text-[11px] text-emerald-300 block mt-0.5">
+                <span className="text-xs text-[#556358] block mt-0.5">
                   {weatherData.current.rain_mm > 0 ? `${weatherData.current.rain_mm} mm expected` : (language === 'hi' ? 'कोई वर्षा नहीं' : 'No rain recorded')}
                 </span>
               </div>
@@ -266,18 +269,18 @@ export default function WeatherPage() {
           </div>
 
           {/* Agricultural Advisories Generated from Weather Data */}
-          <div className="space-y-4">
+          <div className="space-y-3">
             <div>
-              <h2 className="text-xl font-extrabold text-neutral-900 tracking-tight flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-emerald-800" />
+              <h2 className="text-lg font-bold text-[#1C221D] tracking-tight flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#4A7C59]" />
                 <span>{t.weather.advisories_title}</span>
               </h2>
-              <p className="text-xs text-neutral-600 mt-0.5">
+              <p className="text-xs text-[#556358] mt-0.5">
                 {t.weather.advisory_notice}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               {weatherData.advisories.map((adv) => {
                 const isWarn = adv.urgency === 'warning';
                 const isCaution = adv.urgency === 'caution';
@@ -285,36 +288,36 @@ export default function WeatherPage() {
                 return (
                   <div
                     key={adv.id}
-                    className={`rounded-2xl p-5 border shadow-2xs space-y-3 ${
+                    className={`rounded-xl p-4 sm:p-5 border shadow-2xs space-y-2.5 ${
                       isWarn
-                        ? 'bg-red-50/70 border-red-200 text-red-950'
+                        ? 'bg-rose-50/80 border-rose-200 text-rose-950'
                         : isCaution
-                        ? 'bg-amber-50/70 border-amber-200 text-amber-950'
-                        : 'bg-emerald-50/70 border-emerald-200 text-emerald-950'
+                        ? 'bg-amber-50/80 border-amber-200 text-amber-950'
+                        : 'bg-[#EDF4E9] border-[#4A7C59]/30 text-[#1C221D]'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                      <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
                         isWarn 
-                          ? 'bg-red-200 text-red-900' 
+                          ? 'bg-rose-200 text-rose-900' 
                           : isCaution 
                           ? 'bg-amber-200 text-amber-900' 
-                          : 'bg-emerald-200 text-emerald-900'
+                          : 'bg-[#1E4D2B]/15 text-[#1E4D2B]'
                       }`}>
                         {adv.type.toUpperCase()} • {adv.urgency.toUpperCase()}
                       </span>
                     </div>
 
-                    <h3 className="text-base font-bold leading-tight">
+                    <h3 className="text-sm font-bold leading-snug">
                       {adv.title}
                     </h3>
 
-                    <p className="text-sm leading-relaxed">
+                    <p className="text-xs sm:text-sm leading-relaxed text-[#1C221D]">
                       {adv.recommendation}
                     </p>
 
-                    <div className="pt-2 border-t border-black/10 text-xs opacity-80 italic">
-                      <span className="font-semibold">Agronomic Rationale:</span> {adv.rationale}
+                    <div className="pt-2 border-t border-black/10 text-xs text-[#556358]">
+                      <span className="font-semibold text-[#1C221D]">Agronomic Rationale:</span> {adv.rationale}
                     </div>
                   </div>
                 );
@@ -322,37 +325,37 @@ export default function WeatherPage() {
             </div>
           </div>
 
-          {/* 7-Day Forecast Row */}
+          {/* 7-Day Forecast */}
           <div className="space-y-3">
-            <h2 className="text-xl font-extrabold text-neutral-900 tracking-tight flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-emerald-800" />
+            <h2 className="text-lg font-bold text-[#1C221D] tracking-tight flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-[#1E4D2B]" />
               <span>{t.weather.forecast_7d}</span>
             </h2>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+            <div className="grid grid-cols-2 min-[440px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
               {weatherData.daily_forecast.map((day, idx) => (
                 <div
                   key={idx}
-                  className="bg-white border border-neutral-200 rounded-2xl p-3.5 text-center shadow-2xs space-y-2"
+                  className="bg-white border border-[#DCE4D8] rounded-xl p-3 text-center shadow-2xs space-y-2"
                 >
-                  <span className="text-xs font-bold text-neutral-600 block">
+                  <span className="text-xs font-semibold text-[#556358] block">
                     {new Date(day.date).toLocaleDateString([], { weekday: 'short', day: 'numeric' })}
                   </span>
 
-                  <span className="text-xs px-2 py-0.5 rounded bg-neutral-100 text-neutral-800 block truncate">
+                  <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#F7F8F5] text-[#1C221D] border border-[#DCE4D8] block truncate">
                     {day.condition_text.split('/')[0]}
                   </span>
 
-                  <div className="flex items-center justify-center gap-2 text-sm font-bold">
-                    <span className="text-red-700">{day.temp_max}°</span>
-                    <span className="text-neutral-400">/</span>
-                    <span className="text-blue-700">{day.temp_min}°</span>
+                  <div className="flex items-center justify-center gap-1.5 text-xs font-bold">
+                    <span className="text-rose-700">{day.temp_max}°</span>
+                    <span className="text-neutral-300">/</span>
+                    <span className="text-[#1E4D2B]">{day.temp_min}°</span>
                   </div>
 
-                  <div className="text-[11px] text-neutral-500 pt-1 border-t border-neutral-100">
+                  <div className="text-[11px] text-[#556358] pt-1 border-t border-[#DCE4D8]">
                     <span>🌧️ {day.rain_probability}%</span>
                     {day.precipitation_sum > 0 && (
-                      <span className="block font-semibold text-blue-800">
+                      <span className="block font-semibold text-[#1E4D2B]">
                         {day.precipitation_sum} mm
                       </span>
                     )}
