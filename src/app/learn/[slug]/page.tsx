@@ -12,7 +12,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
 
   return (
-    <Suspense fallback={<div className="p-12 text-center text-sm text-neutral-600">Loading lesson...</div>}>
+    <Suspense fallback={<div className="p-12 text-center text-sm text-neutral-600 dark:text-[#AFC0B0]">Loading lesson...</div>}>
       <LessonClient slug={slug} />
     </Suspense>
   );

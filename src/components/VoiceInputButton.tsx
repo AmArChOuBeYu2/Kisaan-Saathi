@@ -96,16 +96,16 @@ export function VoiceInputButton({
         onClick={toggleListening}
         disabled={disabled}
         aria-label={isListening ? "Stop voice recording" : "Start voice input"}
-        className={`relative inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1E4D2B] min-h-[44px] ${
+        className={`relative inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1E4D2B] dark:focus:ring-[#7AD692] min-h-[44px] ${
           isListening 
-            ? "bg-red-50 text-red-700 border border-red-300 animate-pulse" 
-            : "bg-white text-[#1C221D] hover:bg-[#EDF4E9]/60 border border-[#E2E6DF]"
+            ? "bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-200 border border-red-300 dark:border-red-800/60 animate-pulse" 
+            : "bg-white dark:bg-[#1E2A22] text-[#1C221D] dark:text-[#EFF5EE] hover:bg-[#EDF4E9]/60 dark:hover:bg-[#263C2C] border border-[#E2E6DF] dark:border-[#2C3D30]"
         } ${className} ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
       >
         {isListening ? (
-          <MicOff className="w-4 h-4 text-red-600 shrink-0" />
+          <MicOff className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" />
         ) : (
-          <Mic className="w-4 h-4 text-[#1E4D2B] shrink-0" />
+          <Mic className="w-4 h-4 text-[#1E4D2B] dark:text-[#7AD692] shrink-0" />
         )}
         {showLabel && (
           <span>
@@ -119,9 +119,9 @@ export function VoiceInputButton({
       {errorMessage && (
         <div 
           role="alert" 
-          className="absolute bottom-full mb-2 left-0 z-30 w-64 p-2 bg-red-50 text-red-800 border border-red-200 rounded-lg text-xs shadow-md flex items-start gap-1.5"
+          className="absolute bottom-full mb-2 left-0 z-30 w-64 p-2 bg-red-50 dark:bg-red-950 text-red-800 dark:text-red-200 border border-red-200 dark:border-red-800/60 rounded-lg text-xs shadow-md flex items-start gap-1.5"
         >
-          <AlertCircle className="w-4 h-4 shrink-0 text-red-600 mt-0.5" />
+          <AlertCircle className="w-4 h-4 shrink-0 text-red-600 dark:text-red-400 mt-0.5" />
           <span>{errorMessage}</span>
         </div>
       )}

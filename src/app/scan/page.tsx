@@ -96,23 +96,23 @@ export default function CropScanPage() {
     <div className="max-w-4xl mx-auto space-y-6">
       
       {/* Header */}
-      <div className="border-b border-[#E2E6DF] pb-4">
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#1C221D] tracking-tight flex items-center gap-2.5">
-          <ScanLine className="w-7 h-7 text-[#1E4D2B]" />
+      <div className="border-b border-[#E2E6DF] dark:border-[#2C3D30] pb-4">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#1C221D] dark:text-[#EFF5EE] tracking-tight flex items-center gap-2.5">
+          <ScanLine className="w-7 h-7 text-[#1E4D2B] dark:text-[#7AD692]" />
           <span>{t.scan.title}</span>
         </h1>
-        <p className="mt-1 text-xs sm:text-sm text-[#5E665D]">
+        <p className="mt-1 text-xs sm:text-sm text-[#5E665D] dark:text-[#AFC0B0]">
           {t.scan.subtitle}
         </p>
       </div>
 
       {!scanResult ? (
         /* Form view */
-        <form onSubmit={handleSubmit} className="space-y-5 bg-white border border-[#E2E6DF] rounded-2xl p-4 sm:p-7 shadow-xs">
+        <form onSubmit={handleSubmit} className="space-y-5 bg-white dark:bg-[#17201A] border border-[#E2E6DF] dark:border-[#2C3D30] rounded-2xl p-4 sm:p-7 shadow-xs">
           
           {/* Image Uploader */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E665D]">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E665D] dark:text-[#AFC0B0]">
               {language === 'hi' ? '१. पौधे या पत्ती की फोटो लें' : '1. Crop Photo or Leaf Capture'}
             </label>
             <CropImageUploader
@@ -125,14 +125,14 @@ export default function CropScanPage() {
             
             {/* Crop Selector */}
             <div className="space-y-1.5">
-              <label htmlFor="crop-select" className="block text-xs font-semibold uppercase tracking-wider text-[#5E665D]">
+              <label htmlFor="crop-select" className="block text-xs font-semibold uppercase tracking-wider text-[#5E665D] dark:text-[#AFC0B0]">
                 {t.scan.crop_label} <span className="text-red-500">*</span>
               </label>
               <select
                 id="crop-select"
                 value={selectedCrop}
                 onChange={(e) => setSelectedCrop(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E6DF] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-2 focus:ring-[#1E4D2B]/20 focus:outline-none min-h-[44px]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E6DF] dark:border-[#2C3D30] bg-white dark:bg-[#1E2A22] text-[#1C221D] dark:text-[#EFF5EE] text-base sm:text-sm focus:border-[#1E4D2B] dark:focus:border-[#7AD692] focus:ring-2 focus:ring-[#1E4D2B]/20 focus:outline-none min-h-[44px]"
               >
                 {CROPS_CATALOG.map((c) => (
                   <option key={c.id} value={c.name}>
@@ -144,7 +144,7 @@ export default function CropScanPage() {
 
             {/* Days ago */}
             <div className="space-y-1.5">
-              <label htmlFor="days-ago" className="block text-xs font-semibold uppercase tracking-wider text-[#5E665D]">
+              <label htmlFor="days-ago" className="block text-xs font-semibold uppercase tracking-wider text-[#5E665D] dark:text-[#AFC0B0]">
                 {t.scan.days_ago_label}
               </label>
               <input
@@ -154,14 +154,14 @@ export default function CropScanPage() {
                 max={90}
                 value={daysAgo}
                 onChange={(e) => setDaysAgo(parseInt(e.target.value, 10) || 0)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E6DF] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-2 focus:ring-[#1E4D2B]/20 focus:outline-none min-h-[44px]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E6DF] dark:border-[#2C3D30] bg-white dark:bg-[#1E2A22] text-[#1C221D] dark:text-[#EFF5EE] text-base sm:text-sm focus:border-[#1E4D2B] dark:focus:border-[#7AD692] focus:ring-2 focus:ring-[#1E4D2B]/20 focus:outline-none min-h-[44px]"
               />
             </div>
           </div>
 
           {/* Symptom Description */}
           <div className="space-y-1.5">
-            <label htmlFor="symptoms-input" className="block text-xs font-semibold uppercase tracking-wider text-[#5E665D]">
+            <label htmlFor="symptoms-input" className="block text-xs font-semibold uppercase tracking-wider text-[#5E665D] dark:text-[#AFC0B0]">
               {t.scan.symptoms_label} <span className="text-red-500">*</span>
             </label>
             <textarea
@@ -170,14 +170,14 @@ export default function CropScanPage() {
               value={symptoms}
               onChange={(e) => setSymptoms(e.target.value)}
               placeholder={t.scan.symptoms_placeholder}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E6DF] bg-white text-[#1C221D] text-base sm:text-sm focus:border-[#1E4D2B] focus:ring-2 focus:ring-[#1E4D2B]/20 focus:outline-none placeholder:text-[#9CA3AF] min-h-[44px]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E6DF] dark:border-[#2C3D30] bg-white dark:bg-[#1E2A22] text-[#1C221D] dark:text-[#EFF5EE] text-base sm:text-sm focus:border-[#1E4D2B] dark:focus:border-[#7AD692] focus:ring-2 focus:ring-[#1E4D2B]/20 focus:outline-none placeholder:text-[#9CA3AF] dark:placeholder:text-[#849686] min-h-[44px]"
             />
           </div>
 
           {/* Error Message */}
           {error && (
-            <div role="alert" className="p-3 bg-red-50 text-red-800 border border-red-200 rounded-xl text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+            <div role="alert" className="p-3 bg-red-50 dark:bg-red-950/45 text-red-800 dark:text-red-200 border border-red-200 dark:border-red-800/50 rounded-xl text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-red-600 dark:text-red-400" />
               <span>{error}</span>
             </div>
           )}
@@ -186,7 +186,7 @@ export default function CropScanPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#1E4D2B] hover:bg-[#163A20] active:bg-[#122E1A] text-white font-medium text-sm shadow-xs transition-colors disabled:opacity-50 min-h-[48px]"
+            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#1E4D2B] dark:bg-[#236335] hover:bg-[#163A20] dark:hover:bg-[#2C7841] active:bg-[#122E1A] text-white font-medium text-sm shadow-xs transition-colors disabled:opacity-50 min-h-[48px]"
           >
             {isLoading ? (
               <>
@@ -203,54 +203,54 @@ export default function CropScanPage() {
         </form>
       ) : (
         /* Scan Result Assessment View */
-        <div className="bg-white border border-[#E2E6DF] rounded-2xl p-4 sm:p-8 space-y-6 shadow-xs">
+        <div className="bg-white dark:bg-[#17201A] border border-[#E2E6DF] dark:border-[#2C3D30] rounded-2xl p-4 sm:p-8 space-y-6 shadow-xs">
           
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#E2E6DF] pb-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#E2E6DF] dark:border-[#2C3D30] pb-4">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#1E4D2B] bg-[#EDF4E9] border border-[#4A7C59]/30 px-3 py-1 rounded-full">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#1E4D2B] dark:text-[#7AD692] bg-[#EDF4E9] dark:bg-[#1E3325] border border-[#4A7C59]/30 dark:border-[#2C3D30] px-3 py-1 rounded-full">
                 {scanResult.crop_name} • {scanResult.category.toUpperCase()}
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#1C221D] mt-2">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#1C221D] dark:text-[#EFF5EE] mt-2">
                 {scanResult.suspected_issue}
               </h2>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-xs text-[#5E665D]">Confidence:</span>
-              <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#F7F8F5] border border-[#E2E6DF] text-[#1C221D]">
+              <span className="text-xs text-[#5E665D] dark:text-[#AFC0B0]">Confidence:</span>
+              <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#F7F8F5] dark:bg-[#1E2A22] border border-[#E2E6DF] dark:border-[#2C3D30] text-[#1C221D] dark:text-[#EFF5EE]">
                 {Math.round(scanResult.confidence_score * 100)}% Indicative
               </span>
             </div>
           </div>
 
           {/* Expert Guidance Alert */}
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex items-start gap-2.5">
-            <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-            <p className="text-xs sm:text-sm text-amber-900 leading-relaxed font-medium">
+          <div className="bg-amber-50 dark:bg-amber-950/45 border border-amber-200 dark:border-amber-700/50 rounded-xl p-3.5 flex items-start gap-2.5">
+            <ShieldAlert className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
+            <p className="text-xs sm:text-sm text-amber-900 dark:text-amber-100 leading-relaxed font-medium">
               {t.scan.expert_notice}
             </p>
           </div>
 
           {/* Preliminary assessment description */}
           <div className="space-y-1.5">
-            <h3 className="text-xs font-bold text-[#5E665D] uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-[#5E665D] dark:text-[#AFC0B0] uppercase tracking-wider">
               {language === 'hi' ? 'प्रारंभिक मूल्यांकन' : 'Preliminary Diagnostic Findings'}
             </h3>
-            <p className="text-sm text-[#1C221D] leading-relaxed bg-[#F7F8F5] p-4 rounded-xl border border-[#E2E6DF]">
+            <p className="text-sm text-[#1C221D] dark:text-[#EFF5EE] leading-relaxed bg-[#F7F8F5] dark:bg-[#1E2A22] p-4 rounded-xl border border-[#E2E6DF] dark:border-[#2C3D30]">
               {scanResult.preliminary_assessment}
             </p>
           </div>
 
           {/* Physical verification checks */}
           <div className="space-y-2">
-            <h3 className="text-xs font-bold text-[#5E665D] uppercase tracking-wider flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#1E4D2B]" />
+            <h3 className="text-xs font-bold text-[#5E665D] dark:text-[#AFC0B0] uppercase tracking-wider flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-[#1E4D2B] dark:text-[#7AD692]" />
               <span>{language === 'hi' ? 'खेत में स्वयं जांच करें (शारीरिक परीक्षण)' : 'Physical Verification Checks to Perform'}</span>
             </h3>
-            <div className="bg-[#EDF4E9] p-4 rounded-xl border border-[#4A7C59]/20 space-y-2">
+            <div className="bg-[#EDF4E9] dark:bg-[#1E3325] p-4 rounded-xl border border-[#4A7C59]/20 dark:border-[#2C3D30] space-y-2">
               {scanResult.physical_checks.map((chk, idx) => (
-                <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[#1C221D]">
-                  <span className="font-bold text-[#1E4D2B] shrink-0">•</span>
+                <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[#1C221D] dark:text-[#EFF5EE]">
+                  <span className="font-bold text-[#1E4D2B] dark:text-[#7AD692] shrink-0">•</span>
                   <span>{chk}</span>
                 </div>
               ))}
@@ -259,13 +259,13 @@ export default function CropScanPage() {
 
           {/* Safe immediate actions */}
           <div className="space-y-2">
-            <h3 className="text-xs font-bold text-[#5E665D] uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-[#5E665D] dark:text-[#AFC0B0] uppercase tracking-wider">
               {language === 'hi' ? 'सुरक्षित प्राथमिक उपचार (अहानिकर कदम)' : 'Safe Immediate Remedial Actions'}
             </h3>
             <div className="space-y-2">
               {scanResult.safe_immediate_actions.map((act, idx) => (
-                <div key={idx} className="p-3 bg-[#F7F8F5] rounded-xl border border-[#E2E6DF] text-xs sm:text-sm text-[#1C221D] flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-[#1E4D2B] text-white text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
+                <div key={idx} className="p-3 bg-[#F7F8F5] dark:bg-[#1E2A22] rounded-xl border border-[#E2E6DF] dark:border-[#2C3D30] text-xs sm:text-sm text-[#1C221D] dark:text-[#EFF5EE] flex items-start gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-[#1E4D2B] dark:bg-[#236335] text-white text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
                     {idx + 1}
                   </span>
                   <span>{act}</span>
@@ -276,10 +276,10 @@ export default function CropScanPage() {
 
           {/* Long-term prevention */}
           <div className="space-y-2">
-            <h3 className="text-xs font-bold text-[#5E665D] uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-[#5E665D] dark:text-[#AFC0B0] uppercase tracking-wider">
               {language === 'hi' ? 'भविष्य में रोग रोकथाम के उपाय' : 'Cultural & Long-Term Prevention Measures'}
             </h3>
-            <ul className="list-disc pl-5 text-xs sm:text-sm text-[#1C221D] space-y-1">
+            <ul className="list-disc pl-5 text-xs sm:text-sm text-[#1C221D] dark:text-[#EFF5EE] space-y-1">
               {scanResult.preventive_measures.map((prev, idx) => (
                 <li key={idx}>{prev}</li>
               ))}
@@ -287,18 +287,18 @@ export default function CropScanPage() {
           </div>
 
           {/* Actions: Scan another, Back to history */}
-          <div className="pt-4 border-t border-[#E2E6DF] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="pt-4 border-t border-[#E2E6DF] dark:border-[#2C3D30] flex flex-col sm:flex-row items-center justify-between gap-4">
             <button
               type="button"
               onClick={handleReset}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1E4D2B] hover:bg-[#163A20] active:bg-[#122E1A] text-white font-medium text-sm transition-colors shadow-xs min-h-[44px]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1E4D2B] dark:bg-[#236335] hover:bg-[#163A20] dark:hover:bg-[#2C7841] active:bg-[#122E1A] text-white font-medium text-sm transition-colors shadow-xs min-h-[44px]"
             >
               <RefreshCw className="w-4 h-4" />
               <span>{language === 'hi' ? 'दूसरी फसल की जांच करें' : 'Scan Another Leaf / Problem'}</span>
             </button>
 
-            <span className="text-xs text-[#5E665D]">
-              Saved automatically to <a href="/history" className="text-[#1E4D2B] underline font-medium">My Records</a>
+            <span className="text-xs text-[#5E665D] dark:text-[#AFC0B0]">
+              Saved automatically to <a href="/history" className="text-[#1E4D2B] dark:text-[#7AD692] underline font-medium">My Records</a>
             </span>
           </div>
         </div>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { AuthProvider } from "@/context/AuthContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { OfflineBanner } from "@/components/OfflineBanner";
@@ -35,17 +36,19 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/logo.svg" type="image/svg+xml" />
       </head>
-      <body className="min-h-full flex flex-col bg-[#F7F8F5] text-[#1C221D] antialiased selection:bg-[#EDF4E9] selection:text-[#1E4D2B]">
-        <LanguageProvider>
-          <AuthProvider>
-            <OfflineBanner />
-            <Navigation />
-            <main className="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-28 md:pb-12">
-              {children}
-            </main>
-            <Footer />
-          </AuthProvider>
-        </LanguageProvider>
+      <body className="min-h-full flex flex-col bg-[#F7F8F5] dark:bg-[#0E1410] text-[#1C221D] dark:text-[#EFF5EE] antialiased selection:bg-[#EDF4E9] dark:selection:bg-[#1E3325] selection:text-[#1E4D2B] dark:selection:text-[#7AD692] transition-colors">
+        <ThemeProvider>
+          <LanguageProvider>
+            <AuthProvider>
+              <OfflineBanner />
+              <Navigation />
+              <main className="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-28 md:pb-12">
+                {children}
+              </main>
+              <Footer />
+            </AuthProvider>
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
